@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling on split screen */
+        }
+        .split-screen {
+            display: flex;
+            height: 100vh;
+        }
+        .left-half {
+            flex: 1;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .left-half .floating-mushroom {
+            width: 300px;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+            border-radius: 20px;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        .right-half {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-main);
+            padding: 40px;
+        }
+        
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .login-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .login-header h1 { font-size: 2rem; margin-bottom: 10px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            transition: all var(--transition-fast);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(47, 82, 51, 0.1);
+        }
+        
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        .social-btn:hover { background: var(--bg-main); }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            margin: 20px 0;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .divider:not(:empty)::before { margin-right: .25em; }
+        .divider:not(:empty)::after { margin-left: .25em; }
+
+        @media (max-width: 768px) {
+            .left-half { display: none; }
+            body, html { overflow: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-screen">
+        <div class="left-half">
+            <!-- 3D style mushroom illustration -->
+            <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mushroom 3D" class="floating-mushroom">
+            <div style="position: absolute; top: 40px; left: 40px;">
+                <a href="index.html" class="logo" style="color: #fff; font-size: 2rem;">
+                    <i class="fa-solid fa-seedling"></i> MycoCraft
+                </a>
+            </div>
+            <div style="position: absolute; bottom: 40px; left: 40px; color: #fff; max-width: 400px;">
+                <h2 style="color: #fff;">Welcome Back!</h2>
+                <p>Login to access your cultivation dashboard, track orders, and join the community discussions.</p>
+            </div>
+        </div>
+        
+        <div class="right-half">
+            <div class="login-box">
+                <div class="login-header">
+                    <h1>Sign In</h1>
+                    <p style="color: var(--text-muted);">Enter your email and password to login</p>
+                </div>
+                
+                <form>
+                    <div class="form-group">
+                        <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="options">
+                        <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" style="color: var(--primary-color);">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Sign In</button>
+                </form>
+                
+                <div class="divider">or continue with</div>
+                
+                <div class="social-login">
+                    <button class="social-btn"><i class="fa-brands fa-google" style="color: #DB4437;"></i> Google</button>
+                    <button class="social-btn"><i class="fa-brands fa-facebook" style="color: #4267B2;"></i> Facebook</button>
+                </div>
+                
+                <p class="text-center" style="margin-top: 30px;">
+                    Don't have an account? <a href="register.html" style="font-weight: 600;">Sign up</a>
+                </p>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="index.html" style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts for theme checks if needed, but no toggle visible here -->
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+        }
+        if (localStorage.getItem('dir') === 'rtl') {
+            document.documentElement.setAttribute('dir', 'rtl');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+        
+        .story-section img {
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .icon-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--border-color);
+        }
+        .icon-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        .icon-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .standards-list {
+            list-style: none;
+            padding: 0;
+        }
+        .standards-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .standards-list i { color: var(--accent-color); font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link" style="color: var(--primary-color);">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>About MycoCraft</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / About</p>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="section story-section">
+        <div class="container">
+            <div style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
+                <div class="reveal" style="flex: 1; min-width: 300px;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Founders">
+                </div>
+                <div class="reveal" style="flex: 1; min-width: 300px;">
+                    <h2>Our Roots</h2>
+                    <p>Founded in 2020 by a group of passionate mycologists and urban farmers, MycoCraft began with a simple mission: to make mushroom cultivation accessible, sustainable, and rewarding for everyone.</p>
+                    <p>What started as a small garage operation has grown into a premier supplier of master cultures, automated fruiting chambers, and educational content. We believe fungi hold the key to better health, cleaner environments, and sustainable food systems.</p>
+                    <p>Every product we sell is tested in our own commercial farm to ensure the highest success rates for our community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision (4 Cards) -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Mission & Vision</h2>
+            <div class="grid grid-4">
+                <div class="icon-card reveal">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <h3>Sustainability</h3>
+                    <p>Promoting low-impact, sustainable food production using agricultural byproducts.</p>
+                </div>
+                <div class="icon-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Education</h3>
+                    <p>Democratizing mycology through comprehensive, easy-to-understand growing guides.</p>
+                </div>
+                <div class="icon-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-microscope"></i>
+                    <h3>Innovation</h3>
+                    <p>Constantly refining genetics and isolation techniques in our Class 100 cleanrooms.</p>
+                </div>
+                <div class="icon-card reveal" style="transition-delay: 0.3s;">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Community</h3>
+                    <p>Building a supportive network of hobbyists, chefs, and commercial mushroom farmers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Why Choose MycoCraft</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Genetics" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Commercial Genetics</h3>
+                        <p class="card-text">Our cultures are isolated for rapid growth, contamination resistance, and massive flushes.</p>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sterility" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Guaranteed Sterility</h3>
+                        <p class="card-text">Every grain bag and agar plate is rigorously tested and guaranteed 100% contamination-free.</p>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Support" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Expert Support</h3>
+                        <p class="card-text">Our mycologists are available 7 days a week to help you troubleshoot your grows.</p>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Eco" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Eco-Packaging</h3>
+                        <p class="card-text">We use biodegradable filter patch bags and recycled shipping materials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultivation Standards -->
+    <section class="section" style="background: var(--primary-color); color: #fff;">
+        <div class="container reveal">
+            <div style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h2 style="color: #fff;">Our Cultivation Standards</h2>
+                    <p style="color: rgba(255,255,255,0.8);">We don't cut corners. High-yield mushroom farming requires strict adherence to sterile protocols and environmental controls.</p>
+                    <ul class="standards-list" style="margin-top: 20px;">
+                        <li style="border-color: rgba(255,255,255,0.2);"><i class="fa-solid fa-check-circle"></i> HEPA H14 Filtration in all labs</li>
+                        <li style="border-color: rgba(255,255,255,0.2);"><i class="fa-solid fa-check-circle"></i> Organic, Non-GMO Grain Substrates</li>
+                        <li style="border-color: rgba(255,255,255,0.2);"><i class="fa-solid fa-check-circle"></i> Pure hardwood sawdust blocks</li>
+                        <li style="border-color: rgba(255,255,255,0.2);"><i class="fa-solid fa-check-circle"></i> Daily biological indicator testing</li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lab Standards" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="section text-center reveal">
+        <div class="container glass" style="padding: 60px; max-width: 800px;">
+            <h2>Ready to Start Your Grow?</h2>
+            <p class="mb-3">Explore our shop for beginner-friendly kits or professional lab supplies.</p>
+            <a href="products.html" class="btn btn-primary">Shop Now</a>
+            <a href="contact.html" class="btn btn-outline" style="margin-left: 10px;">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

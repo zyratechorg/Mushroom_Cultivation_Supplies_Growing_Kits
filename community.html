@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+
+        .grower-card {
+            text-align: center;
+            padding: 30px;
+        }
+        .grower-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--primary-color);
+        }
+        
+        .event-list { list-style: none; padding: 0; }
+        .event-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform var(--transition-fast);
+        }
+        .event-item:hover { transform: translateX(10px); }
+        .event-date {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+            margin-right: 20px;
+        }
+        html[dir="rtl"] .event-date { margin-right: 0; margin-left: 20px; }
+        .event-date span { display: block; font-size: 1.5rem; font-weight: bold; line-height: 1; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .gallery-item {
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .event-item { flex-direction: column; text-align: center; }
+            .event-date { margin: 0 0 15px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link" style="color: var(--primary-color);">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Grower Community</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / Community</p>
+        </div>
+    </section>
+
+    <!-- Featured Growers (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Featured Growers of the Month</h2>
+            <div class="grid grid-4">
+                <div class="card grower-card reveal">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <h3 class="mb-1">Alex Mercer</h3>
+                    <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Urban Farmer, Chicago</p>
+                    <p style="font-size: 0.9rem;">"Scaling up from a 4-tier rack to a full greenhouse with MycoCraft genetics."</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: auto; align-self: center;">View Profile</a>
+                </div>
+                <div class="card grower-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <h3 class="mb-1">Sarah Jenkins</h3>
+                    <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Hobbyist, Portland</p>
+                    <p style="font-size: 0.9rem;">"Just harvested my first 3lb Lion's Mane cluster. The forums helped so much!"</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: auto; align-self: center;">View Profile</a>
+                </div>
+                <div class="card grower-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <h3 class="mb-1">David Lee</h3>
+                    <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Chef & Forager, Seattle</p>
+                    <p style="font-size: 0.9rem;">"Growing my own ingredients has elevated my restaurant's seasonal menu."</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: auto; align-self: center;">View Profile</a>
+                </div>
+                <div class="card grower-card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <h3 class="mb-1">Emma Roberts</h3>
+                    <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Educator, Austin</p>
+                    <p style="font-size: 0.9rem;">"Teaching high school students about fungal biology using the beginner kits."</p>
+                    <a href="#" class="btn btn-outline" style="margin-top: auto; align-self: center;">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discussion Categories (4 Cards) -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Join the Discussion</h2>
+            <div class="grid grid-4">
+                <div class="glass reveal" style="padding: 30px; text-align: center;">
+                    <i class="fa-solid fa-seedling fa-3x mb-2" style="color: var(--primary-color);"></i>
+                    <h3>Beginner Q&A</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">New to growing? Ask your questions here and get help from veterans.</p>
+                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.1s; padding: 30px; text-align: center;">
+                    <i class="fa-solid fa-flask fa-3x mb-2" style="color: var(--primary-color);"></i>
+                    <h3>Agar & Genetics</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">Deep dive into cloning, isolation, and breeding new strains.</p>
+                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.2s; padding: 30px; text-align: center;">
+                    <i class="fa-solid fa-hammer fa-3x mb-2" style="color: var(--primary-color);"></i>
+                    <h3>DIY Builds</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">Share your Martha tent setups, flow hoods, and fruiting chamber designs.</p>
+                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.3s; padding: 30px; text-align: center;">
+                    <i class="fa-solid fa-utensils fa-3x mb-2" style="color: var(--primary-color);"></i>
+                    <h3>Mushroom Recipes</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 15px;">Post your favorite ways to cook and preserve your harvests.</p>
+                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Events -->
+    <section class="section">
+        <div class="container">
+            <h2 class="mb-4 reveal">Upcoming Events & Workshops</h2>
+            <ul class="event-list">
+                <li class="event-item reveal">
+                    <div class="event-date">
+                        <span>15</span> OCT
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <h3 class="mb-1">Intro to Mushroom Cultivation Webinar</h3>
+                        <p style="margin: 0; font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> Online via Zoom &nbsp;|&nbsp; <i class="fa-solid fa-clock"></i> 6:00 PM EST</p>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 8px 20px;">RSVP</a>
+                </li>
+                <li class="event-item reveal" style="transition-delay: 0.1s;">
+                    <div class="event-date">
+                        <span>22</span> OCT
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <h3 class="mb-1">Advanced Agar Techniques Masterclass</h3>
+                        <p style="margin: 0; font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> MycoCraft HQ, Portland &nbsp;|&nbsp; <i class="fa-solid fa-clock"></i> 10:00 AM PST</p>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 8px 20px;">Buy Tickets</a>
+                </li>
+                <li class="event-item reveal" style="transition-delay: 0.2s;">
+                    <div class="event-date">
+                        <span>05</span> NOV
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <h3 class="mb-1">Foraging Walk & Fungi Identification</h3>
+                        <p style="margin: 0; font-size: 0.9rem;"><i class="fa-solid fa-location-dot"></i> Mt. Hood National Forest &nbsp;|&nbsp; <i class="fa-solid fa-clock"></i> 8:00 AM PST</p>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="padding: 8px 20px;">Join Waitlist</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Grower Showcase Gallery -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Grower Showcase</h2>
+            <p class="text-center mb-4 reveal">Tag your photos with #MycoCraft on Instagram to be featured!</p>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community CTA -->
+    <section class="section text-center reveal" style="background: var(--primary-color); color: #fff;">
+        <div class="container">
+            <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 20px;">Ready to Start Growing?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: rgba(255,255,255,0.9);">Create a free account to access the forums, track your orders, and join a community of over 50,000 mushroom enthusiasts.</p>
+            <a href="register.html" class="btn" style="background: #fff; color: var(--primary-color); font-size: 1.1rem; padding: 15px 40px;">Create Free Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

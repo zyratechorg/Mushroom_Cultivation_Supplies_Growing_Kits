@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all var(--transition-normal);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .pricing-card.popular {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(47, 82, 51, 0.1);
+            position: relative;
+        }
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .pricing-card:hover { transform: translateY(-10px); }
+        .pricing-card.popular:hover { transform: scale(1.05) translateY(-10px); }
+        
+        .price-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--text-main);
+            margin: 20px 0;
+            font-family: var(--font-heading);
+        }
+        .price-amount span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+            text-align: left;
+            flex-grow: 1;
+        }
+        html[dir="rtl"] .feature-list { text-align: right; }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+        .feature-list li i { color: var(--primary-color); margin-right: 10px; }
+        html[dir="rtl"] .feature-list li i { margin-right: 0; margin-left: 10px; }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .compare-table th, .compare-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .compare-table th { background: rgba(0,0,0,0.02); font-weight: 600; color: var(--text-main); }
+        .compare-table td:first-child, .compare-table th:first-child { text-align: left; }
+        html[dir="rtl"] .compare-table td:first-child, html[dir="rtl"] .compare-table th:first-child { text-align: right; }
+
+        .faq-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .faq-answer {
+            padding: 20px;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link" style="color: var(--primary-color);">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Subscription Plans</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / Pricing</p>
+            <p style="color: #ddd; max-width: 600px; margin: 10px auto 0;">Get monthly deliveries of premium genetics, fresh spawn, and cultivation supplies right to your door.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Cards (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-4" style="align-items: center;">
+                <!-- Starter Plan -->
+                <div class="pricing-card reveal">
+                    <h3>Starter</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Perfect for beginners.</p>
+                    <div class="price-amount">$25<span>/mo</span></div>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> 1 Growing Kit per month</li>
+                        <li><i class="fa-solid fa-check"></i> Basic Community Access</li>
+                        <li><i class="fa-solid fa-check"></i> Digital Growing Guides</li>
+                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> No Agar Plates</li>
+                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> Standard Support</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                </div>
+                
+                <!-- Hobby Grower Plan -->
+                <div class="pricing-card popular reveal" style="transition-delay: 0.1s;">
+                    <h3>Hobbyist</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">For the dedicated enthusiast.</p>
+                    <div class="price-amount">$55<span>/mo</span></div>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> 2 Growing Kits per month</li>
+                        <li><i class="fa-solid fa-check"></i> 1 Liquid Culture Syringe</li>
+                        <li><i class="fa-solid fa-check"></i> Premium Forum Access</li>
+                        <li><i class="fa-solid fa-check"></i> Priority Email Support</li>
+                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> No Bulk Substrate</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                </div>
+                
+                <!-- Small Farm Plan -->
+                <div class="pricing-card reveal" style="transition-delay: 0.2s;">
+                    <h3>Small Farm</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">For urban farmers selling locally.</p>
+                    <div class="price-amount">$120<span>/mo</span></div>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> 5 Master Grain Bags</li>
+                        <li><i class="fa-solid fa-check"></i> 3 Liquid Cultures</li>
+                        <li><i class="fa-solid fa-check"></i> 10 Pre-poured Agar Plates</li>
+                        <li><i class="fa-solid fa-check"></i> Wholesale Marketplace Access</li>
+                        <li><i class="fa-solid fa-check"></i> 24/7 Phone Support</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                </div>
+
+                <!-- Commercial Plan -->
+                <div class="pricing-card reveal" style="transition-delay: 0.3s;">
+                    <h3>Commercial</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Large scale production.</p>
+                    <div class="price-amount">$350<span>/mo</span></div>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> 20+ Master Grain Bags</li>
+                        <li><i class="fa-solid fa-check"></i> Custom Genetic Isolation</li>
+                        <li><i class="fa-solid fa-check"></i> Bulk Substrate Pallets</li>
+                        <li><i class="fa-solid fa-check"></i> Farm Setup Consulting</li>
+                        <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Compare Features</h2>
+            <div style="overflow-x: auto;" class="reveal">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Starter</th>
+                            <th>Hobbyist</th>
+                            <th>Small Farm</th>
+                            <th>Commercial</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monthly Kits</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>0 (Raw supplies)</td>
+                            <td>Custom</td>
+                        </tr>
+                        <tr>
+                            <td>Liquid Cultures</td>
+                            <td><i class="fa-solid fa-minus" style="color: #ccc;"></i></td>
+                            <td>1/month</td>
+                            <td>3/month</td>
+                            <td>10+/month</td>
+                        </tr>
+                        <tr>
+                            <td>Shipping</td>
+                            <td>Standard</td>
+                            <td>Free Priority</td>
+                            <td>Free Priority</td>
+                            <td>Freight included</td>
+                        </tr>
+                        <tr>
+                            <td>Community Access</td>
+                            <td>Basic</td>
+                            <td>Premium</td>
+                            <td>Wholesale</td>
+                            <td>Partner Network</td>
+                        </tr>
+                        <tr>
+                            <td>Support Level</td>
+                            <td>Email (48hr)</td>
+                            <td>Email (24hr)</td>
+                            <td>24/7 Phone</td>
+                            <td>Dedicated Rep</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="text-center mb-4 reveal">Frequently Asked Questions</h2>
+            <div class="reveal">
+                <div class="faq-item">
+                    <div class="faq-question">Can I cancel my subscription at any time? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, there are no long-term contracts. You can cancel or pause your monthly deliveries at any time from your account dashboard.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I choose which mushroom species I get each month? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Absolutely! Hobbyist and Small Farm plans allow you to select your preferred strains before the 5th of each month. If you don't select, we'll send our "Grower's Choice" seasonal pick.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do you ship internationally? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Currently, we only ship live cultures and kits within the US and Canada to ensure viability upon arrival. Dry supplies can be shipped internationally.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What if my kit arrives contaminated? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">We have a 100% Growth Guarantee. If any product arrives contaminated or fails to grow under proper conditions, we will replace it free of charge.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        const faqItems = document.querySelectorAll('.faq-question');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                const icon = item.querySelector('i');
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+            item.nextElementSibling.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

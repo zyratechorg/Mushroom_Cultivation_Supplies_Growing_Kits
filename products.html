@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+
+        .category-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 250px;
+        }
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        .category-card:hover img { transform: scale(1.1); }
+        .category-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #fff;
+        }
+        .category-overlay h3 { color: #fff; margin-bottom: 10px; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link" style="color: var(--primary-color);">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Shop Products</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / Products</p>
+        </div>
+    </section>
+
+    <!-- Product Categories (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Shop by Category</h2>
+            <div class="grid grid-4">
+                <a href="#kits" class="category-card reveal">
+                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Growing Kits">
+                    <div class="category-overlay">
+                        <h3>Growing Kits</h3>
+                        <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
+                    </div>
+                </a>
+                <a href="#spawn" class="category-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spawn Supplies">
+                    <div class="category-overlay">
+                        <h3>Spawn Supplies</h3>
+                        <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
+                    </div>
+                </a>
+                <a href="#accessories" class="category-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Accessories">
+                    <div class="category-overlay">
+                        <h3>Accessories</h3>
+                        <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
+                    </div>
+                </a>
+                <a href="#bulk" class="category-card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bulk Orders">
+                    <div class="category-overlay">
+                        <h3>Bulk Orders</h3>
+                        <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Growing Kits (4 Cards) -->
+    <section id="kits" class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Featured Growing Kits</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Oyster" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Blue Oyster Kit</h3>
+                        <p class="card-text">Beginner friendly. Produces 3-4 flushes.</p>
+                        <h4 style="color: var(--primary-color);">$24.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lion's Mane" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Lion's Mane Kit</h3>
+                        <p class="card-text">Brain boosting medicinal mushroom.</p>
+                        <h4 style="color: var(--primary-color);">$29.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Shiitake" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Shiitake Block</h3>
+                        <p class="card-text">Dense block for large authentic yields.</p>
+                        <h4 style="color: var(--primary-color);">$27.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reishi" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Reishi Kit</h3>
+                        <p class="card-text">Grow antlers or conks. Highly medicinal.</p>
+                        <h4 style="color: var(--primary-color);">$34.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spawn Supplies (4 Cards) -->
+    <section id="spawn" class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Spawn & Cultures</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Grain Spawn" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Sterile Grain Bag (3lb)</h3>
+                        <p class="card-text">Rye berries perfectly hydrated and sterilized.</p>
+                        <h4 style="color: var(--primary-color);">$14.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Liquid Culture" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Liquid Culture Syringe</h3>
+                        <p class="card-text">10cc syringe of vigorous master culture.</p>
+                        <h4 style="color: var(--primary-color);">$19.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Agar Plates" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Pre-poured Agar Plates (10x)</h3>
+                        <p class="card-text">MEA plates for genetic isolation.</p>
+                        <h4 style="color: var(--primary-color);">$24.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Plug Spawn" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Shiitake Plug Spawn (100x)</h3>
+                        <p class="card-text">Dowels colonized with shiitake mycelium.</p>
+                        <h4 style="color: var(--primary-color);">$18.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultivation Accessories (4 Cards) -->
+    <section id="accessories" class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Cultivation Accessories</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-temperature-half fa-4x mb-2" style="color: var(--primary-color);"></i>
+                        <h3 class="card-title">Digital Hygrometer</h3>
+                        <p class="card-text">Track temperature and humidity accurately.</p>
+                        <h4 style="color: var(--primary-color);">$12.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-spray-can fa-4x mb-2" style="color: var(--primary-color);"></i>
+                        <h3 class="card-title">Fine Mist Sprayer</h3>
+                        <p class="card-text">Continuous fine mist for optimal humidity.</p>
+                        <h4 style="color: var(--primary-color);">$9.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-scissors fa-4x mb-2" style="color: var(--primary-color);"></i>
+                        <h3 class="card-title">Harvesting Shears</h3>
+                        <p class="card-text">Curved blades for clean cluster harvesting.</p>
+                        <h4 style="color: var(--primary-color);">$15.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <div class="card-body text-center">
+                        <i class="fa-solid fa-mask-face fa-4x mb-2" style="color: var(--primary-color);"></i>
+                        <h3 class="card-title">Cleanroom Mask & Gloves</h3>
+                        <p class="card-text">Essential PPE for sterile lab work.</p>
+                        <h4 style="color: var(--primary-color);">$14.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bulk Orders CTA -->
+    <section id="bulk" class="section reveal">
+        <div class="container glass text-center" style="padding: 60px; max-width: 800px; background-color: var(--primary-color); color: #fff;">
+            <h2 style="color: #fff;">Need Commercial Quantities?</h2>
+            <p class="mb-3" style="color: rgba(255,255,255,0.9);">We supply small farms and urban growers with bulk substrate, master cultures, and custom genetics. Contact us for wholesale pricing.</p>
+            <a href="contact.html" class="btn" style="background: #fff; color: var(--primary-color);">Request Wholesale Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

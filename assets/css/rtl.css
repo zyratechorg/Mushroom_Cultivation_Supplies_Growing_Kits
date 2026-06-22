@@ -1,0 +1,32 @@
+/* ==========================================================================
+   RTL Styles & Overrides
+   ========================================================================== */
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .logo {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .nav-menu {
+  /* Adjust any margin/padding for RTL if needed */
+}
+
+html[dir="rtl"] .btn {
+  /* Adjust any specific button padding/icons */
+}
+
+/* Flip icons if necessary */
+html[dir="rtl"] .fa-arrow-right::before {
+  content: "\f060"; /* FontAwesome left arrow */
+}
+
+html[dir="rtl"] .fa-chevron-right::before {
+  content: "\f053"; /* FontAwesome left chevron */
+}
+
+/* Adjust card button alignment */
+html[dir="rtl"] .card .btn {
+  align-self: flex-start; /* Ensure it stays visually right or left depending on layout, usually flex-start is logical start */
+}

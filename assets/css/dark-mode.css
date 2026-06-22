@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Dark Mode Variables & Overrides
+   ========================================================================== */
+body.dark-mode {
+  /* Colors - Dark Theme */
+  --primary-color: #4A7c59; /* Lighter Green for visibility */
+  --primary-light: #619a73;
+  --secondary-color: #2F5233; 
+  --accent-color: #F4A261;
+  --text-main: #F0F0F0;
+  --text-muted: #B0B0B0;
+  --bg-main: #121212;
+  --bg-card: #1E1E1E;
+  --border-color: #333333;
+  
+  /* Glassmorphism Dark */
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .card {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .card:hover {
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .navbar {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+body.dark-mode .nav-menu {
+  background: var(--bg-main); /* For mobile menu */
+}
+
+body.dark-mode .hamburger span {
+  background-color: var(--text-main);
+}

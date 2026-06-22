@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Guides | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .video-container iframe, .video-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .play-button:hover { background: #fff; transform: translate(-50%, -50%) scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link" style="color: var(--primary-color);">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Growing Guides & Education</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / Growing Guides</p>
+        </div>
+    </section>
+
+    <!-- Beginner Guides (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Beginner Guides</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Kit Setup Basics</h3>
+                        <p class="card-text">Learn how to properly open, mist, and care for your first growing kit.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Understanding Humidity</h3>
+                        <p class="card-text">Why moisture matters and how to build a simple fruiting chamber.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Harvesting 101</h3>
+                        <p class="card-text">Knowing when to pick your mushrooms for maximum flavor and shelf life.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Getting a Second Flush</h3>
+                        <p class="card-text">How to rehydrate your block to get more mushrooms after the first harvest.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Techniques (4 Cards) -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Advanced Techniques</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Agar" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Agar Work & Cloning</h3>
+                        <p class="card-text">Isolate the best genetics by cloning store-bought or wild mushrooms on agar.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Grain" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Making Grain Spawn</h3>
+                        <p class="card-text">Prep, sterilize, and inoculate your own rye berries or oats.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Substrate" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Master's Mix Recipe</h3>
+                        <p class="card-text">The optimal ratio of hardwood sawdust and soy hulls for massive yields.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Martha Tent" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Automated Greenhouses</h3>
+                        <p class="card-text">Building a "Martha Tent" with automated humidifiers and exhaust fans.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Troubleshooting Center -->
+    <section class="section text-center reveal">
+        <div class="container glass" style="padding: 60px; max-width: 900px;">
+            <h2>Troubleshooting Center</h2>
+            <p class="mb-4">Is your kit not growing? Seeing strange colors? Don't panic! Use our interactive tool to identify common issues.</p>
+            <div class="grid grid-4 text-left">
+                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-droplet fa-2x mb-1" style="color: #3498db;"></i>
+                    <h4>Too Dry</h4>
+                    <p style="font-size: 0.9rem;">Mushrooms cracking or aborting? Increase misting frequency.</p>
+                </div>
+                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-bacteria fa-2x mb-1" style="color: #e74c3c;"></i>
+                    <h4>Green Mold</h4>
+                    <p style="font-size: 0.9rem;">Trichoderma contamination. Isolate or discard the block outside.</p>
+                </div>
+                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-wind fa-2x mb-1" style="color: #9b59b6;"></i>
+                    <h4>Long Stems</h4>
+                    <p style="font-size: 0.9rem;">Signs of high CO2. Increase fresh air exchange.</p>
+                </div>
+                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <i class="fa-solid fa-temperature-arrow-up fa-2x mb-1" style="color: #e67e22;"></i>
+                    <h4>No Pinning</h4>
+                    <p style="font-size: 0.9rem;">Temperature might be too high or low for the species.</p>
+                </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary mt-4" style="margin-top: 30px;">Contact Support</a>
+        </div>
+    </section>
+
+    <!-- Video Tutorials -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Video Masterclasses</h2>
+            <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 30px;">
+                <div class="reveal">
+                    <div class="video-container">
+                        <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Video Thumbnail">
+                        <div class="play-button"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <h3 class="mt-2" style="margin-top: 15px;">Complete Guide to Growing Oyster Mushrooms</h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="reveal" style="display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
+                        <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 5px;">Lion's Mane Care</h4>
+                            <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 5:24</p>
+                        </div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.1s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
+                        <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 5px;">Shiitake Log Setup</h4>
+                            <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 8:12</p>
+                        </div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.2s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
+                        <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 5px;">Sterile Lab Work</h4>
+                            <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 12:45</p>
+                        </div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.3s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
+                        <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 5px;">Agar Pouring</h4>
+                            <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 10:30</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Resources CTA -->
+    <section class="section reveal" style="background: var(--primary-color); color: #fff; text-align: center;">
+        <div class="container">
+            <h2 style="color: #fff; margin-bottom: 20px;">Get The Ultimate Grower's Logbook</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; color: rgba(255,255,255,0.9);">Download our free printable PDF logbook to track your strains, flush weights, and environmental conditions to improve your yields over time.</p>
+            <a href="#" class="btn" style="background: #fff; color: var(--primary-color);"><i class="fa-solid fa-download"></i> Download PDF (3.2MB)</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        .breadcrumb a { color: var(--secondary-color); }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .contact-info-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-body);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: #e0e0e0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.5rem;
+            overflow: hidden;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .faq-answer {
+            padding: 20px;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link" style="color: var(--primary-color);">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-4 text-center">
+                <div class="contact-info-card reveal">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Our Location</h3>
+                    <p>123 Fungi Lane<br>Portland, OR 97204</p>
+                </div>
+                <div class="contact-info-card reveal" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>Call Us</h3>
+                    <p>+1 (555) 123-4567<br>Mon-Fri, 9am-5pm PST</p>
+                </div>
+                <div class="contact-info-card reveal" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>support@mycocraft.com<br>sales@mycocraft.com</p>
+                </div>
+                <div class="contact-info-card reveal" style="transition-delay: 0.3s;">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Lab Hours</h3>
+                    <p>Monday - Friday<br>9:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+                <div class="reveal">
+                    <h2>Send Us A Message</h2>
+                    <p class="mb-4">Have questions about your grow kit? Want to discuss wholesale orders? Fill out the form below and our mycologists will get back to you within 24 hours.</p>
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Contact Us" style="border-radius: 16px; width: 100%;">
+                </div>
+                <div class="reveal">
+                    <form class="contact-form">
+                        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="name" style="display: block; margin-bottom: 5px; font-weight: 500;">First Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lname" style="display: block; margin-bottom: 5px; font-weight: 500;">Last Name</label>
+                                <input type="text" id="lname" class="form-control" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" style="display: block; margin-bottom: 5px; font-weight: 500;">Subject</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="">Select a topic</option>
+                                <option value="support">Growing Support</option>
+                                <option value="sales">Wholesale & Bulk Orders</option>
+                                <option value="shipping">Shipping & Returns</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" style="display: block; margin-bottom: 5px; font-weight: 500;">Message</label>
+                            <textarea id="message" class="form-control" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Placeholder -->
+    <section class="section">
+        <div class="container reveal">
+            <div class="map-container">
+                <!-- Using an image as a placeholder for the actual iframe -->
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Map Location" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.7;">
+                <div style="position: absolute; background: var(--bg-card); padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="fa-solid fa-location-dot" style="color: var(--primary-color); font-size: 2rem;"></i>
+                    <h3 style="margin-top: 10px;">MycoCraft HQ</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="text-center mb-4 reveal">Common Questions</h2>
+            <div class="reveal">
+                <div class="faq-item">
+                    <div class="faq-question">Do you offer local pickup? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes! If you are in the Portland area, you can select 'Local Pickup' at checkout and visit our lab during regular business hours to collect your order.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How fast do you ship? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">All in-stock growing kits and dry supplies ship within 1-2 business days. Liquid cultures and agar plates are made to order and ship within 3-5 business days.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">I need help with my grow, who do I contact? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Send an email to support@mycocraft.com with photos of your kit and your current temperature/humidity setup. Our team will guide you through troubleshooting.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation CTA -->
+    <section class="section text-center reveal" style="background: var(--primary-color); color: #fff;">
+        <div class="container">
+            <h2 style="color: #fff; margin-bottom: 20px;">Need Commercial Farm Consulting?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: rgba(255,255,255,0.9);">We help design, build, and optimize commercial mushroom farms. From HVAC design to sterile lab workflow.</p>
+            <a href="#" class="btn" style="background: #fff; color: var(--primary-color); font-size: 1.1rem; padding: 15px 40px;">Book a Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        const faqItems = document.querySelectorAll('.faq-question');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                const icon = item.querySelector('i');
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+            item.nextElementSibling.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

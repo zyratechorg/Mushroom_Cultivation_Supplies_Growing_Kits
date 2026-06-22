@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .product-showcase {
+            padding-top: 120px;
+        }
+        .product-gallery img {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+        .product-info h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .price { font-size: 2rem; color: var(--primary-color); font-weight: 600; margin-bottom: 20px; }
+        .rating { color: #f39c12; margin-bottom: 20px; font-size: 1.1rem; }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .quantity-selector input {
+            width: 60px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.1rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+        
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .spec-table th, .spec-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        html[dir="rtl"] .spec-table th, html[dir="rtl"] .spec-table td { text-align: right; }
+        .spec-table th { font-weight: 600; color: var(--text-main); width: 30%; }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link" style="color: var(--primary-color);">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Showcase -->
+    <section class="section product-showcase">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; align-items: start; gap: 50px;">
+                <div class="product-gallery reveal">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lion's Mane Kit">
+                </div>
+                <div class="product-info reveal">
+                    <h1>Premium Lion's Mane Growing Kit</h1>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">(128 Reviews)</span>
+                    </div>
+                    <div class="price">$29.99</div>
+                    <p>Grow your own brain-boosting medicinal mushrooms right on your kitchen counter! Our Lion's Mane kit is fully colonized and ready to fruit upon arrival. Watch in awe as stunning, cascading white icicle-like fungi bloom before your eyes.</p>
+                    <p class="mb-3">Yields up to 2 lbs across multiple flushes over 2-3 months.</p>
+                    
+                    <div class="quantity-selector">
+                        <label for="qty" style="font-weight: 500;">Quantity:</label>
+                        <input type="number" id="qty" value="1" min="1">
+                        <button class="btn btn-primary" style="flex-grow: 1;">Add to Cart <i class="fa-solid fa-cart-shopping"></i></button>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-truck"></i> Free shipping on orders over $50. 100% Growth Guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="mb-4 reveal">Product Specifications</h2>
+            <div class="glass p-4 reveal" style="padding: 30px;">
+                <table class="spec-table">
+                    <tbody>
+                        <tr>
+                            <th>Mushroom Type</th>
+                            <td>Lion's Mane (Hericium erinaceus)</td>
+                        </tr>
+                        <tr>
+                            <th>Substrate</th>
+                            <td>Sterilized Hardwood Sawdust & Soy Hulls</td>
+                        </tr>
+                        <tr>
+                            <th>Difficulty Level</th>
+                            <td>Beginner Friendly</td>
+                        </tr>
+                        <tr>
+                            <th>Fruiting Temp</th>
+                            <td>60°F - 75°F (15°C - 24°C)</td>
+                        </tr>
+                        <tr>
+                            <th>First Harvest</th>
+                            <td>10-14 days after setup</td>
+                        </tr>
+                        <tr>
+                            <th>Weight</th>
+                            <td>5 lbs (fully colonized block)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section">
+        <div class="container text-center">
+            <h2 class="mb-4 reveal">Why Lion's Mane?</h2>
+            <div class="grid grid-4">
+                <div class="glass reveal" style="padding: 30px;">
+                    <i class="fa-solid fa-brain benefit-icon"></i>
+                    <h3>Cognitive Support</h3>
+                    <p>Known to stimulate Nerve Growth Factor (NGF) production.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.1s; padding: 30px;">
+                    <i class="fa-solid fa-shield-halved benefit-icon"></i>
+                    <h3>Immunity Boost</h3>
+                    <p>Rich in beta-glucans to support healthy immune function.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.2s; padding: 30px;">
+                    <i class="fa-solid fa-utensils benefit-icon"></i>
+                    <h3>Culinary Delight</h3>
+                    <p>Tastes incredibly like lobster or crab when sautéed in butter.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.3s; padding: 30px;">
+                    <i class="fa-solid fa-face-smile benefit-icon"></i>
+                    <h3>Easy to Grow</h3>
+                    <p>Very forgiving species, perfect for your first growing experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growing Instructions -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Quick Growing Guide</h2>
+            <div class="grid grid-4 text-center">
+                <div class="reveal">
+                    <div style="width: 50px; height: 50px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 15px;">1</div>
+                    <h3>Cut the Bag</h3>
+                    <p>Cut a 2-inch X shape or horizontal line on the front of the block where you want it to fruit.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div style="width: 50px; height: 50px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 15px;">2</div>
+                    <h3>Create Humidity</h3>
+                    <p>Mist the cut area 2-3 times daily with the included spray bottle to keep it moist.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div style="width: 50px; height: 50px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 15px;">3</div>
+                    <h3>Watch it Bloom</h3>
+                    <p>Small pins will form in 7-10 days, growing rapidly into large pom-poms.</p>
+                </div>
+                <div class="reveal" style="transition-delay: 0.3s;">
+                    <div style="width: 50px; height: 50px; background: var(--primary-color); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 15px;">4</div>
+                    <h3>Harvest & Eat</h3>
+                    <p>Twist and pull the cluster off when the spines reach 1/4 inch long. Cook thoroughly!</p>
+                </div>
+            </div>
+            <div class="text-center mt-4 reveal" style="margin-top: 40px;">
+                <a href="guide-details.html" class="btn btn-outline">Read Full Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Customer Reviews</h2>
+            <div class="grid grid-4">
+                <div class="glass reveal" style="padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Amazing Yields!</h4>
+                    <p style="font-size: 0.9rem;">"Got over a pound on the first flush alone. Tasted exactly like crab cakes. Will definitely order again."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Mike T.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.1s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">So Fun for Kids</h4>
+                    <p style="font-size: 0.9rem;">"My children loved spraying it every day and watching it double in size overnight. Great educational tool."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Sarah W.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.2s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Great Product</h4>
+                    <p style="font-size: 0.9rem;">"Arrived fully colonized. Took a bit longer to pin than expected, but the final mushroom was huge and delicious."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Greg H.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.3s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Best Quality</h4>
+                    <p style="font-size: 0.9rem;">"I've bought kits from other companies and this one from MycoCraft blew them away in density and vigor."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Jessica R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products (4 Cards) -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">You May Also Like</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Oyster" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Blue Oyster Kit</h3>
+                        <p class="card-text">Beginner friendly. Produces 3-4 flushes.</p>
+                        <h4 style="color: var(--primary-color);">$24.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">View</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Shiitake" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Shiitake Block</h3>
+                        <p class="card-text">Dense block for large authentic yields.</p>
+                        <h4 style="color: var(--primary-color);">$27.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">View</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reishi" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Reishi Kit</h3>
+                        <p class="card-text">Grow antlers or conks. Highly medicinal.</p>
+                        <h4 style="color: var(--primary-color);">$34.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">View</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spawn" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Sterile Grain Bag</h3>
+                        <p class="card-text">For expanding your own cultures.</p>
+                        <h4 style="color: var(--primary-color);">$14.99</h4>
+                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

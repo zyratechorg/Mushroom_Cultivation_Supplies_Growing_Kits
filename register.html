@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--bg-main) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--bg-main) 0%, #050505 100%);
+        }
+        
+        .register-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .register-form-section {
+            flex: 1;
+            padding: 50px;
+        }
+        
+        .register-info-section {
+            flex: 1;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .register-header h1 { font-size: 2rem; margin-bottom: 10px; }
+        
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            transition: all var(--transition-fast);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Password Strength Meter */
+        .strength-meter {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .strength-meter div {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s, background 0.3s;
+        }
+        .strength-text { font-size: 0.8rem; margin-top: 5px; color: var(--text-muted); text-align: right; }
+        
+        @media (max-width: 768px) {
+            .register-container { flex-direction: column; }
+            .register-info-section { display: none; }
+            .register-form-section { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container reveal active">
+        <div class="register-info-section">
+            <a href="index.html" class="logo" style="color: #fff; font-size: 2rem; margin-bottom: 40px;">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 20px;">Join the Mycelial Network</h2>
+            <p style="font-size: 1.1rem; color: #eee; margin-bottom: 30px;">Create an account to gain access to premium growing resources, exclusive marketplace discounts, and our community forums.</p>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                <i class="fa-solid fa-check-circle" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                <p style="margin: 0;">Track your orders in real-time</p>
+            </div>
+            <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                <i class="fa-solid fa-check-circle" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                <p style="margin: 0;">Save your favorite growing guides</p>
+            </div>
+            <div style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
+                <i class="fa-solid fa-check-circle" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                <p style="margin: 0;">Earn points on every purchase</p>
+            </div>
+        </div>
+        
+        <div class="register-form-section">
+            <div class="register-header">
+                <h1>Create Account</h1>
+                <p style="color: var(--text-muted);">Fill in the details below to get started.</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 0;">
+                    <div class="form-group">
+                        <label for="fname" style="display: block; margin-bottom: 5px; font-weight: 500;">First Name</label>
+                        <input type="text" id="fname" class="form-control" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname" style="display: block; margin-bottom: 5px; font-weight: 500;">Last Name</label>
+                        <input type="text" id="lname" class="form-control" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                    <div class="strength-meter">
+                        <div id="strengthBar"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Too short</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password" style="display: block; margin-bottom: 5px; font-weight: 500;">Confirm Password</label>
+                    <input type="password" id="confirm_password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group" style="font-size: 0.9rem;">
+                    <label style="display: flex; gap: 10px; cursor: pointer; align-items: flex-start;">
+                        <input type="checkbox" required style="margin-top: 4px;">
+                        <span>I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a>.</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; margin-top: 10px;">Sign Up</button>
+            </form>
+            
+            <p class="text-center" style="margin-top: 20px;">
+                Already have an account? <a href="login.html" style="font-weight: 600;">Log in</a>
+            </p>
+            <div style="text-align: center; margin-top: 15px;">
+                <a href="index.html" style="font-size: 0.9rem; color: var(--text-muted);"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Apply theme if saved
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+        }
+        if (localStorage.getItem('dir') === 'rtl') {
+            document.documentElement.setAttribute('dir', 'rtl');
+        }
+
+        // Password Strength Meter Logic
+        const password = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+
+        password.addEventListener('input', function() {
+            const val = password.value;
+            let strength = 0;
+            
+            if (val.length > 5) strength += 1;
+            if (val.length > 8) strength += 1;
+            if (/[A-Z]/.test(val)) strength += 1;
+            if (/[0-9]/.test(val)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(val)) strength += 1;
+
+            switch(strength) {
+                case 0:
+                case 1:
+                    strengthBar.style.width = '20%';
+                    strengthBar.style.background = '#e74c3c';
+                    strengthText.textContent = 'Weak';
+                    strengthText.style.color = '#e74c3c';
+                    break;
+                case 2:
+                case 3:
+                    strengthBar.style.width = '60%';
+                    strengthBar.style.background = '#f1c40f';
+                    strengthText.textContent = 'Good';
+                    strengthText.style.color = '#f1c40f';
+                    break;
+                case 4:
+                case 5:
+                    strengthBar.style.width = '100%';
+                    strengthBar.style.background = '#2ecc71';
+                    strengthText.textContent = 'Strong';
+                    strengthText.style.color = '#2ecc71';
+                    break;
+            }
+            if(val.length === 0) {
+                strengthBar.style.width = '0';
+                strengthText.textContent = '';
+            }
+        });
+
+        // Simple validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const p1 = document.getElementById('password').value;
+            const p2 = document.getElementById('confirm_password').value;
+            if(p1 !== p2) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+            }
+        });
+    </script>
+</body>
+</html>

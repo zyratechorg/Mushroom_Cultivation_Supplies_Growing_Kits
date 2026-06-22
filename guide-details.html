@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Details | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .guide-header {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .guide-header h1 { font-size: 3rem; color: #fff; margin-bottom: 20px; }
+        .meta-tags span { display: inline-block; background: var(--primary-color); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin: 0 5px; }
+        
+        .content-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .step-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .step-number {
+            background: var(--primary-color);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .faq-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .faq-answer {
+            padding: 20px;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link" style="color: var(--primary-color);">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-controls">
+                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
+                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Guide Header -->
+    <section class="guide-header reveal">
+        <div class="container">
+            <h1>Mastering the Oyster Mushroom Kit</h1>
+            <div class="meta-tags mb-4">
+                <span>Beginner</span>
+                <span>Oyster</span>
+                <span>Indoor</span>
+            </div>
+            <p style="color: #ddd;">Learn everything you need to know to get massive clusters of gourmet oyster mushrooms from your first kit.</p>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section">
+        <div class="container content-container">
+            <h2 class="mb-2 reveal">Overview</h2>
+            <p class="reveal">Oyster mushrooms (Pleurotus ostreatus) are among the easiest and most aggressive fungi to cultivate. They grow rapidly, are highly resistant to contamination, and fruit enthusiastically under a wide range of conditions. This makes them the perfect starting point for any budding mycologist.</p>
+            <p class="reveal">In this guide, we'll walk through the exact steps to open your block, trigger pinning, maintain humidity, and harvest your crop for the dinner table.</p>
+            <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Oyster Kit Overview" class="reveal mt-4" style="border-radius: 16px; margin: 30px 0; width: 100%;">
+        </div>
+    </section>
+
+    <!-- Step-by-Step Instructions -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container content-container">
+            <h2 class="mb-4 reveal text-center">Step-by-Step Instructions</h2>
+            
+            <div class="step-card reveal">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Choose the Right Location</h3>
+                    <p>Find a spot in your home that receives indirect sunlight (like a kitchen counter away from the window). Do not place the kit in direct sun, as it will dry out the block. The ideal temperature is between 60°F and 75°F (15°C - 24°C).</p>
+                </div>
+            </div>
+            
+            <div class="step-card reveal">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Cut the Bag</h3>
+                    <p>Using a clean knife or scissors, cut an "X" shape or a 3-inch horizontal slit on the front of the plastic bag. The mycelium needs oxygen to know where to fruit. Keep the plastic tight against the block so mushrooms don't grow inside the bag.</p>
+                </div>
+            </div>
+            
+            <div class="step-card reveal">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Mist Daily (Humidity is Key!)</h3>
+                    <p>Oyster mushrooms need high humidity to form. Use the included spray bottle to mist the cut area 2-3 times a day. You want to see tiny water droplets on the plastic flap, but avoid soaking the block directly.</p>
+                </div>
+            </div>
+            
+            <div class="step-card reveal">
+                <div class="step-number">4</div>
+                <div>
+                    <h3>Watch the Pins Form</h3>
+                    <p>Within 7-14 days, you will notice tiny bumps forming at the cut site. These are called "pins" or primordia. Once they appear, continue misting, but try to mist the air around them rather than directly on the pins to prevent them from aborting.</p>
+                </div>
+            </div>
+            
+            <div class="step-card reveal">
+                <div class="step-number">5</div>
+                <div>
+                    <h3>Harvesting Time</h3>
+                    <p>Oyster mushrooms grow incredibly fast—often doubling in size every day! Harvest the entire cluster when the edges of the caps begin to uncurl and flatten out, before they curl upwards and release their spores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips & Best Practices -->
+    <section class="section">
+        <div class="container content-container">
+            <div class="glass p-4 reveal" style="padding: 40px; border-left: 5px solid var(--primary-color);">
+                <h2 class="mb-2">Pro Tips for Maximum Yield</h2>
+                <ul style="list-style-type: disc; padding-left: 20px;">
+                    <li class="mb-1"><strong>Fresh Air Exchange (FAE):</strong> Oysters need to breathe! If the stems are long and thin and the caps are tiny, they need more fresh air. Don't put the kit in a closed closet or box.</li>
+                    <li class="mb-1"><strong>The Second Flush:</strong> After harvesting, let the block rest for a week, then soak it in cold water for 12 hours. Drain the water and start the misting process again to get a second crop.</li>
+                    <li class="mb-1"><strong>Cooking:</strong> Always cook your mushrooms thoroughly to break down the chitin in cell walls, making the nutrients bioavailable.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container content-container">
+            <h2 class="text-center mb-4 reveal">Frequently Asked Questions</h2>
+            <div class="reveal">
+                <div class="faq-item">
+                    <div class="faq-question">What is the white fuzzy stuff on the block? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">That is the mycelium! It's the "root system" of the mushroom and it is perfectly healthy. It indicates your block is fully colonized and ready to fruit.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">My mushrooms are drying out and turning yellow. What's wrong? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">This is usually caused by low humidity or direct airflow from a heater/AC vent. Increase your misting frequency and move the block away from drafts.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I grow it outside? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, during the spring or fall when temperatures are mild and humidity is naturally higher. Place it in a shaded, damp area like under a bush.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Guides (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Explore More Guides</h2>
+            <div class="grid grid-4">
+                <div class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Understanding Humidity</h3>
+                        <p class="card-text">Why moisture matters and how to build a simple fruiting chamber.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Harvesting 101</h3>
+                        <p class="card-text">Knowing when to pick your mushrooms for maximum flavor and shelf life.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Getting a Second Flush</h3>
+                        <p class="card-text">How to rehydrate your block to get more mushrooms after the first harvest.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="card-title">Cooking Your Catch</h3>
+                        <p class="card-text">Delicious recipes specifically tailored for oyster mushrooms.</p>
+                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple FAQ toggle
+        const faqItems = document.querySelectorAll('.faq-question');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.nextElementSibling;
+                const icon = item.querySelector('i');
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                } else {
+                    answer.style.display = 'block';
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                }
+            });
+            // Hide answers initially
+            item.nextElementSibling.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
