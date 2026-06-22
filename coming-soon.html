@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -106,8 +106,16 @@
             <a href="index.html" class="logo" style="color: #fff;">
                 <i class="fa-solid fa-seedling"></i> MycoCraft
             </a>
-            <div class="nav-controls">
-                <a href="index.html" class="btn btn-outline" style="color: #fff; border-color: #fff; padding: 8px 20px;">Back to Home</a>
+                        <div class="nav-controls">
+                <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
     </nav>
@@ -180,3 +188,8 @@
     </script>
 </body>
 </html>
+
+
+
+
+

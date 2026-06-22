@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -16,7 +16,7 @@
     
     <style>
         .page-header {
-            padding: 150px 0 80px;
+            padding: 220px 0 150px;
             background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
             color: #fff;
             text-align: center;
@@ -103,14 +103,18 @@
                 <a href="community.html" class="nav-link" style="color: var(--primary-color);">Community</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
-                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
-                <div class="hamburger">
-                    <span></span><span></span><span></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -119,7 +123,7 @@
     <section class="page-header reveal">
         <div class="container">
             <h1>Grower Community</h1>
-            <p class="breadcrumb"><a href="index.html">Home</a> / Community</p>
+
         </div>
     </section>
 
@@ -129,7 +133,7 @@
             <h2 class="text-center mb-4 reveal">Featured Growers of the Month</h2>
             <div class="grid grid-4">
                 <div class="card grower-card reveal">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img" style="object-position: top;">
                     <h3 class="mb-1">Alex Mercer</h3>
                     <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Urban Farmer, Chicago</p>
                     <p style="font-size: 0.9rem;">"Scaling up from a 4-tier rack to a full greenhouse with MycoCraft genetics."</p>
@@ -143,7 +147,7 @@
                     <a href="#" class="btn btn-outline" style="margin-top: auto; align-self: center;">View Profile</a>
                 </div>
                 <div class="card grower-card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Grower" class="grower-img" style="object-position: top;">
                     <h3 class="mb-1">David Lee</h3>
                     <p style="color: var(--primary-color); font-weight: 500; margin-bottom: 15px;">Chef & Forager, Seattle</p>
                     <p style="font-size: 0.9rem;">"Growing my own ingredients has elevated my restaurant's seasonal menu."</p>
@@ -238,14 +242,14 @@
             <h2 class="text-center mb-4 reveal">Grower Showcase</h2>
             <p class="text-center mb-4 reveal">Tag your photos with #MycoCraft on Instagram to be featured!</p>
             <div class="gallery-grid reveal">
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
-                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Blue Oyster Kit.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Lion's Mane Kit.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Shiitake Log Kit.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Reishi Grow Kit.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Pink Oyster Master.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Golden Enoki Core.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Sterile Lab Work.png" alt="Gallery"></div>
+                <div class="gallery-item"><img src="assets/images/Agar Pouring.png" alt="Gallery"></div>
             </div>
         </div>
     </section>
@@ -274,7 +278,6 @@
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -316,3 +319,9 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
+
+
+
+

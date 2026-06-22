@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | MycoCraft</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .page-header {
+            padding: 220px 0 150px;
+            background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3.5rem; color: #fff; margin-bottom: 10px; }
+        
+        .cart-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .cart-items {
+            flex: 2;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        
+        .cart-item-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-main);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .quantity-control button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+        
+        .cart-item-remove {
+            color: #e74c3c;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .cart-summary {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                flex-direction: column;
+            }
+            .cart-item {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .cart-item-info {
+                flex-direction: column;
+            }
+            .cart-summary {
+                width: 100%;
+            }
+        }
+        
+        /* Spec Table Styles */
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .spec-table th, .spec-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .spec-table th {
+            font-weight: 600;
+            color: var(--text-main);
+            width: 35%;
+        }
+        .spec-table td {
+            color: var(--text-main);
+            opacity: 0.8;
+        }
+        .spec-table tr:last-child th,
+        .spec-table tr:last-child td {
+            border-bottom: none;
+        }
+        .spec-table tr:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-seedling"></i> MycoCraft
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home 1</a>
+                <a href="home-2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="growing-guides.html" class="nav-link">Growing Guides</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="page-header reveal">
+        <div class="container">
+            <h1>Your Shopping Cart</h1>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="section">
+        <div class="container">
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items reveal">
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <img src="assets/images/Blue Oyster Kit.png" alt="Blue Oyster Kit" class="cart-item-img">
+                            <div class="cart-item-details">
+                                <h4>Blue Oyster Mushroom Kit</h4>
+                                <span class="cart-item-price">$24.99</span>
+                            </div>
+                        </div>
+                        <div class="quantity-control">
+                            <button><i class="fa-solid fa-minus"></i></button>
+                            <span>1</span>
+                            <button><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <span style="font-weight: bold;">$24.99</span>
+                        <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <img src="assets/images/Liquid Culture Syringe.png" alt="Liquid Culture Syringe" class="cart-item-img">
+                            <div class="cart-item-details">
+                                <h4>Lion's Mane Liquid Culture</h4>
+                                <span class="cart-item-price">$15.00</span>
+                            </div>
+                        </div>
+                        <div class="quantity-control">
+                            <button><i class="fa-solid fa-minus"></i></button>
+                            <span>2</span>
+                            <button><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <span style="font-weight: bold;">$30.00</span>
+                        <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Cart Summary -->
+                <div class="cart-summary reveal" style="transition-delay: 0.1s;">
+                    <h3 class="mb-4">Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$54.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>$5.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes</span>
+                        <span>$4.40</span>
+                    </div>
+                    <div class="summary-total" style="margin-bottom: 25px;">
+                        <span>Total</span>
+                        <span>$64.39</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary mt-4" style="width: 100%; text-align: center; display: block; font-size: 1.1rem; padding: 15px; margin-bottom: 15px;">Proceed to Checkout</a>
+                    <a href="products.html" class="btn btn-outline mt-3" style="width: 100%; text-align: center; display: block; margin-top: 15px;">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications -->
+    <section class="section" style="background: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Product Specifications</h2>
+            <div class="glass p-4 reveal" style="padding: 30px;">
+                <table class="spec-table">
+                    <tbody>
+                        <tr>
+                            <th>Mushroom Type</th>
+                            <td>Lion's Mane (Hericium erinaceus)</td>
+                        </tr>
+                        <tr>
+                            <th>Substrate</th>
+                            <td>Sterilized Hardwood Sawdust & Soy Hulls</td>
+                        </tr>
+                        <tr>
+                            <th>Difficulty Level</th>
+                            <td>Beginner Friendly</td>
+                        </tr>
+                        <tr>
+                            <th>Fruiting Temp</th>
+                            <td>60Ã‚Â°F - 75Ã‚Â°F (15Ã‚Â°C - 24Ã‚Â°C)</td>
+                        </tr>
+                        <tr>
+                            <th>First Harvest</th>
+                            <td>10-14 days after setup</td>
+                        </tr>
+                        <tr>
+                            <th>Weight</th>
+                            <td>5 lbs (fully colonized block)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews (4 Cards) -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-4 reveal">Customer Reviews</h2>
+            <div class="grid grid-4">
+                <div class="glass reveal" style="padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Amazing Yields!</h4>
+                    <p style="font-size: 0.9rem;">"Got over a pound on the first flush alone. Tasted exactly like crab cakes. Will definitely order again."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Mike T.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.1s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">So Fun for Kids</h4>
+                    <p style="font-size: 0.9rem;">"My children loved spraying it every day and watching it double in size overnight. Great educational tool."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Sarah W.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.2s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Great Product</h4>
+                    <p style="font-size: 0.9rem;">"Arrived fully colonized. Took a bit longer to pin than expected, but the final mushroom was huge and delicious."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Greg H.</p>
+                </div>
+                <div class="glass reveal" style="transition-delay: 0.3s; padding: 25px;">
+                    <div class="rating mb-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <h4 class="mb-1">Best Quality</h4>
+                    <p style="font-size: 0.9rem;">"I've bought kits from other companies and this one from MycoCraft blew them away in density and vigor."</p>
+                    <p style="font-weight: 500; margin-top: 15px; color: var(--text-main);">- Jessica R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community CTA -->
+    <section class="section text-center reveal" style="background: var(--primary-color); color: #fff;">
+        <div class="container">
+            <h2 style="color: #fff; font-size: 2.5rem; margin-bottom: 20px;">Ready to Start Growing?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: rgba(255,255,255,0.9);">Create a free account to access the forums, track your orders, and join a community of over 50,000 mushroom enthusiasts.</p>
+            <a href="register.html" class="btn" style="background: #fff; color: var(--primary-color); font-size: 1.1rem; padding: 15px 40px;">Create Free Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 20px;">
+                        <i class="fa-solid fa-seedling"></i> MycoCraft
+                    </a>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Shop Products</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="coming-soon.html">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Growing Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="growing-guides.html">Beginner Guides</a></li>
+                        <li><a href="guide-details.html">Advanced Techniques</a></li>
+                        <li><a href="community.html">Community Forum</a></li>
+                        <li><a href="pricing.html">Bulk Orders</a></li>
+                        <li><a href="404-error.html">Troubleshooting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-location-dot"></i> 123 Fungi Lane, Portland, OR 97204</li>
+                        <li><i class="fa-solid fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fa-solid fa-envelope"></i> hello@mycocraft.com</li>
+                        <li><i class="fa-solid fa-clock"></i> Mon - Fri: 9:00 AM - 5:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MycoCraft. All Rights Reserved. Designed for Mushroom Enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const title = params.get('title');
+            const price = params.get('price');
+            const img = params.get('img');
+            
+            if(title && price && img) {
+                const cartItemsContainer = document.querySelector('.cart-items');
+                if (cartItemsContainer) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <img src="${img}" alt="${title}" class="cart-item-img">
+                                <div class="cart-item-details">
+                                    <h4>${title}</h4>
+                                    <span class="cart-item-price">${price}</span>
+                                </div>
+                            </div>
+                            <div class="quantity-control">
+                                <button><i class="fa-solid fa-minus"></i></button>
+                                <span>1</span>
+                                <button><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            <span style="font-weight: bold;">${price}</span>
+                            <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    `;
+                }
+                
+                const summaryRows = document.querySelectorAll('.summary-row span:nth-child(2)');
+                if(summaryRows.length >= 3) {
+                    summaryRows[0].textContent = price;
+                    summaryRows[1].textContent = '$5.00';
+                    
+                    const priceNum = parseFloat(price.replace('$', ''));
+                    const tax = (priceNum * 0.08).toFixed(2);
+                    summaryRows[2].textContent = '$' + tax;
+                    
+                    const total = (priceNum + 5.00 + parseFloat(tax)).toFixed(2);
+                    const totalRow = document.querySelector('.summary-total span:nth-child(2)');
+                    if(totalRow) totalRow.textContent = '$' + total;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -16,7 +16,7 @@
     
     <style>
         .page-header {
-            padding: 150px 0 80px;
+            padding: 220px 0 150px;
             background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
             color: #fff;
             text-align: center;
@@ -67,14 +67,18 @@
                 <a href="community.html" class="nav-link">Community</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
-                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
-                <div class="hamburger">
-                    <span></span><span></span><span></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -83,7 +87,7 @@
     <section class="page-header reveal">
         <div class="container">
             <h1>Shop Products</h1>
-            <p class="breadcrumb"><a href="index.html">Home</a> / Products</p>
+
         </div>
     </section>
 
@@ -93,28 +97,28 @@
             <h2 class="text-center mb-4 reveal">Shop by Category</h2>
             <div class="grid grid-4">
                 <a href="#kits" class="category-card reveal">
-                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Growing Kits">
+                    <img src="assets/images/growing_kits.png" alt="Growing Kits">
                     <div class="category-overlay">
                         <h3>Growing Kits</h3>
                         <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
                     </div>
                 </a>
                 <a href="#spawn" class="category-card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spawn Supplies">
+                    <img src="assets/images/spawn_supplies.png" alt="Spawn Supplies">
                     <div class="category-overlay">
                         <h3>Spawn Supplies</h3>
                         <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
                     </div>
                 </a>
                 <a href="#accessories" class="category-card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Accessories">
+                    <img src="assets/images/accessories.png" alt="Accessories">
                     <div class="category-overlay">
                         <h3>Accessories</h3>
                         <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
                     </div>
                 </a>
                 <a href="#bulk" class="category-card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Bulk Orders">
+                    <img src="assets/images/bulk_orders.png" alt="Bulk Orders">
                     <div class="category-overlay">
                         <h3>Bulk Orders</h3>
                         <span class="btn btn-primary" style="padding: 5px 15px; font-size: 0.9rem;">View All</span>
@@ -130,39 +134,39 @@
             <h2 class="text-center mb-4 reveal">Featured Growing Kits</h2>
             <div class="grid grid-4">
                 <div class="card reveal">
-                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Oyster" class="card-img-top">
+                    <img src="assets/images/featured_blue_oyster.png" alt="Oyster" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;">
                     <div class="card-body">
                         <h3 class="card-title">Blue Oyster Kit</h3>
                         <p class="card-text">Beginner friendly. Produces 3-4 flushes.</p>
                         <h4 style="color: var(--primary-color);">$24.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lion's Mane" class="card-img-top">
+                    <img src="assets/images/featured_lions_mane.png" alt="Lion's Mane" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;">
                     <div class="card-body">
                         <h3 class="card-title">Lion's Mane Kit</h3>
                         <p class="card-text">Brain boosting medicinal mushroom.</p>
                         <h4 style="color: var(--primary-color);">$29.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Shiitake" class="card-img-top">
+                    <img src="assets/images/featured_shiitake.png" alt="Shiitake" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;">
                     <div class="card-body">
                         <h3 class="card-title">Shiitake Block</h3>
                         <p class="card-text">Dense block for large authentic yields.</p>
                         <h4 style="color: var(--primary-color);">$27.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reishi" class="card-img-top">
+                    <img src="assets/images/Reishi Grow Kit.png" alt="Reishi" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;">
                     <div class="card-body">
                         <h3 class="card-title">Reishi Kit</h3>
                         <p class="card-text">Grow antlers or conks. Highly medicinal.</p>
                         <h4 style="color: var(--primary-color);">$34.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
             </div>
@@ -175,39 +179,39 @@
             <h2 class="text-center mb-4 reveal">Spawn & Cultures</h2>
             <div class="grid grid-4">
                 <div class="card reveal">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Grain Spawn" class="card-img-top">
+                    <img src="assets/images/Sterile Grain Bag (3lb).png" alt="Grain Spawn" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body">
                         <h3 class="card-title">Sterile Grain Bag (3lb)</h3>
                         <p class="card-text">Rye berries perfectly hydrated and sterilized.</p>
                         <h4 style="color: var(--primary-color);">$14.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Liquid Culture" class="card-img-top">
+                    <img src="assets/images/Liquid Culture Syringe.png" alt="Liquid Culture" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body">
                         <h3 class="card-title">Liquid Culture Syringe</h3>
                         <p class="card-text">10cc syringe of vigorous master culture.</p>
                         <h4 style="color: var(--primary-color);">$19.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Agar Plates" class="card-img-top">
+                    <img src="assets/images/Pre-poured Agar Plates (10x).png" alt="Agar Plates" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body">
                         <h3 class="card-title">Pre-poured Agar Plates (10x)</h3>
                         <p class="card-text">MEA plates for genetic isolation.</p>
                         <h4 style="color: var(--primary-color);">$24.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Plug Spawn" class="card-img-top">
+                    <img src="assets/images/Shiitake Plug Spawn (100x).png" alt="Plug Spawn" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body">
                         <h3 class="card-title">Shiitake Plug Spawn (100x)</h3>
                         <p class="card-text">Dowels colonized with shiitake mycelium.</p>
                         <h4 style="color: var(--primary-color);">$18.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%; text-align: center;">Add to Cart</a>
                     </div>
                 </div>
             </div>
@@ -220,39 +224,39 @@
             <h2 class="text-center mb-4 reveal">Cultivation Accessories</h2>
             <div class="grid grid-4">
                 <div class="card reveal">
+                    <img src="assets/images/Digital Hygrometer.png" alt="Digital Hygrometer" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body text-center">
-                        <i class="fa-solid fa-temperature-half fa-4x mb-2" style="color: var(--primary-color);"></i>
                         <h3 class="card-title">Digital Hygrometer</h3>
                         <p class="card-text">Track temperature and humidity accurately.</p>
                         <h4 style="color: var(--primary-color);">$12.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.1s;">
+                    <img src="assets/images/Fine Mist Sprayer.png" alt="Fine Mist Sprayer" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body text-center">
-                        <i class="fa-solid fa-spray-can fa-4x mb-2" style="color: var(--primary-color);"></i>
                         <h3 class="card-title">Fine Mist Sprayer</h3>
                         <p class="card-text">Continuous fine mist for optimal humidity.</p>
                         <h4 style="color: var(--primary-color);">$9.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.2s;">
+                    <img src="assets/images/Harvesting Shears.png" alt="Harvesting Shears" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body text-center">
-                        <i class="fa-solid fa-scissors fa-4x mb-2" style="color: var(--primary-color);"></i>
                         <h3 class="card-title">Harvesting Shears</h3>
                         <p class="card-text">Curved blades for clean cluster harvesting.</p>
                         <h4 style="color: var(--primary-color);">$15.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.3s;">
+                    <img src="assets/images/Cleanroom Mask & Gloves.png" alt="Cleanroom Mask & Gloves" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block; margin: 0; padding: 0;">
                     <div class="card-body text-center">
-                        <i class="fa-solid fa-mask-face fa-4x mb-2" style="color: var(--primary-color);"></i>
                         <h3 class="card-title">Cleanroom Mask & Gloves</h3>
                         <p class="card-text">Essential PPE for sterile lab work.</p>
                         <h4 style="color: var(--primary-color);">$14.99</h4>
-                        <a href="product-details.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
+                        <a href="products.html" class="btn btn-outline" style="margin-top: 15px; width: 100%;">Add to Cart</a>
                     </div>
                 </div>
             </div>
@@ -283,7 +287,6 @@
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -323,5 +326,34 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addButtons = document.querySelectorAll('.card-body .btn-outline');
+            addButtons.forEach(btn => {
+                if(btn.textContent.trim() === 'Add to Cart') {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const card = btn.closest('.card');
+                        const img = card.querySelector('img').getAttribute('src');
+                        const title = card.querySelector('.card-title').textContent.trim();
+                        const price = card.querySelector('h4').textContent.trim();
+                        
+                        const url = new URL('cart.html', window.location.href);
+                        url.searchParams.set('img', img);
+                        url.searchParams.set('title', title);
+                        url.searchParams.set('price', price);
+                        
+                        window.location.href = url.toString();
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
+
+
+
+
+
+

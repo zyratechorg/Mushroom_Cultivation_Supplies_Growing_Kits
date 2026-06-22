@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -92,14 +92,18 @@
                 <a href="community.html" class="nav-link">Community</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
-                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
-                <div class="hamburger">
-                    <span></span><span></span><span></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -107,13 +111,8 @@
     <!-- Guide Header -->
     <section class="guide-header reveal">
         <div class="container">
-            <h1>Mastering the Oyster Mushroom Kit</h1>
-            <div class="meta-tags mb-4">
-                <span>Beginner</span>
-                <span>Oyster</span>
-                <span>Indoor</span>
-            </div>
-            <p style="color: #ddd;">Learn everything you need to know to get massive clusters of gourmet oyster mushrooms from your first kit.</p>
+            <h1 id="guide-title">Mastering the Oyster Mushroom Kit</h1>
+            <p id="guide-subtitle" style="color: #ddd;">Learn everything you need to know to get massive clusters of gourmet oyster mushrooms from your first kit.</p>
         </div>
     </section>
 
@@ -121,9 +120,11 @@
     <section class="section">
         <div class="container content-container">
             <h2 class="mb-2 reveal">Overview</h2>
-            <p class="reveal">Oyster mushrooms (Pleurotus ostreatus) are among the easiest and most aggressive fungi to cultivate. They grow rapidly, are highly resistant to contamination, and fruit enthusiastically under a wide range of conditions. This makes them the perfect starting point for any budding mycologist.</p>
-            <p class="reveal">In this guide, we'll walk through the exact steps to open your block, trigger pinning, maintain humidity, and harvest your crop for the dinner table.</p>
-            <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Oyster Kit Overview" class="reveal mt-4" style="border-radius: 16px; margin: 30px 0; width: 100%;">
+            <div id="guide-overview">
+                <p class="reveal">Oyster mushrooms (Pleurotus ostreatus) are among the easiest and most aggressive fungi to cultivate. They grow rapidly, are highly resistant to contamination, and fruit enthusiastically under a wide range of conditions. This makes them the perfect starting point for any budding mycologist.</p>
+                <p class="reveal">In this guide, we'll walk through the exact steps to open your block, trigger pinning, maintain humidity, and harvest your crop for the dinner table.</p>
+            </div>
+            <img id="guide-image" src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Guide Overview" class="reveal mt-4" style="border-radius: 16px; margin: 30px 0; width: 100%; object-fit: cover; max-height: 450px;">
         </div>
     </section>
 
@@ -136,7 +137,7 @@
                 <div class="step-number">1</div>
                 <div>
                     <h3>Choose the Right Location</h3>
-                    <p>Find a spot in your home that receives indirect sunlight (like a kitchen counter away from the window). Do not place the kit in direct sun, as it will dry out the block. The ideal temperature is between 60°F and 75°F (15°C - 24°C).</p>
+                    <p>Find a spot in your home that receives indirect sunlight (like a kitchen counter away from the window). Do not place the kit in direct sun, as it will dry out the block. The ideal temperature is between 60Ã‚Â°F and 75Ã‚Â°F (15Ã‚Â°C - 24Ã‚Â°C).</p>
                 </div>
             </div>
             
@@ -168,87 +169,15 @@
                 <div class="step-number">5</div>
                 <div>
                     <h3>Harvesting Time</h3>
-                    <p>Oyster mushrooms grow incredibly fast—often doubling in size every day! Harvest the entire cluster when the edges of the caps begin to uncurl and flatten out, before they curl upwards and release their spores.</p>
+                    <p>Oyster mushrooms grow incredibly fastÃ¢â‚¬â€often doubling in size every day! Harvest the entire cluster when the edges of the caps begin to uncurl and flatten out, before they curl upwards and release their spores.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Tips & Best Practices -->
-    <section class="section">
-        <div class="container content-container">
-            <div class="glass p-4 reveal" style="padding: 40px; border-left: 5px solid var(--primary-color);">
-                <h2 class="mb-2">Pro Tips for Maximum Yield</h2>
-                <ul style="list-style-type: disc; padding-left: 20px;">
-                    <li class="mb-1"><strong>Fresh Air Exchange (FAE):</strong> Oysters need to breathe! If the stems are long and thin and the caps are tiny, they need more fresh air. Don't put the kit in a closed closet or box.</li>
-                    <li class="mb-1"><strong>The Second Flush:</strong> After harvesting, let the block rest for a week, then soak it in cold water for 12 hours. Drain the water and start the misting process again to get a second crop.</li>
-                    <li class="mb-1"><strong>Cooking:</strong> Always cook your mushrooms thoroughly to break down the chitin in cell walls, making the nutrients bioavailable.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
 
-    <!-- FAQ -->
-    <section class="section" style="background: rgba(0,0,0,0.02);">
-        <div class="container content-container">
-            <h2 class="text-center mb-4 reveal">Frequently Asked Questions</h2>
-            <div class="reveal">
-                <div class="faq-item">
-                    <div class="faq-question">What is the white fuzzy stuff on the block? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">That is the mycelium! It's the "root system" of the mushroom and it is perfectly healthy. It indicates your block is fully colonized and ready to fruit.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">My mushrooms are drying out and turning yellow. What's wrong? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">This is usually caused by low humidity or direct airflow from a heater/AC vent. Increase your misting frequency and move the block away from drafts.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Can I grow it outside? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer">Yes, during the spring or fall when temperatures are mild and humidity is naturally higher. Place it in a shaded, damp area like under a bush.</div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Related Guides (4 Cards) -->
-    <section class="section">
-        <div class="container">
-            <h2 class="text-center mb-4 reveal">Explore More Guides</h2>
-            <div class="grid grid-4">
-                <div class="card reveal">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
-                    <div class="card-body">
-                        <h3 class="card-title">Understanding Humidity</h3>
-                        <p class="card-text">Why moisture matters and how to build a simple fruiting chamber.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
-                    </div>
-                </div>
-                <div class="card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
-                    <div class="card-body">
-                        <h3 class="card-title">Harvesting 101</h3>
-                        <p class="card-text">Knowing when to pick your mushrooms for maximum flavor and shelf life.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
-                    </div>
-                </div>
-                <div class="card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
-                    <div class="card-body">
-                        <h3 class="card-title">Getting a Second Flush</h3>
-                        <p class="card-text">How to rehydrate your block to get more mushrooms after the first harvest.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
-                    </div>
-                </div>
-                <div class="card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
-                    <div class="card-body">
-                        <h3 class="card-title">Cooking Your Catch</h3>
-                        <p class="card-text">Delicious recipes specifically tailored for oyster mushrooms.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+
 
     <!-- Footer -->
     <footer class="footer">
@@ -265,7 +194,6 @@
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -306,6 +234,60 @@
 
     <script src="assets/js/main.js"></script>
     <script>
+        const guidesData = {
+            'kit-setup': {
+                title: 'Kit Setup Basics',
+                text: 'Learn how to properly open, mist, and care for your first growing kit to ensure a bountiful harvest. Kit setup is the most important step in mushroom cultivation. Proper initial environment ensures robust pinning and prevents contamination.',
+                image: 'assets/images/Kit Setup Basics.png'
+            },
+            'humidity': {
+                title: 'Understanding Humidity',
+                text: 'Why moisture matters and how to build a simple fruiting chamber to keep your mushrooms thriving. Mushrooms are 90% water, making humidity the most critical environmental factor next to fresh air exchange.',
+                image: 'assets/images/Understanding Humidity.png'
+            },
+            'harvesting': {
+                title: 'Harvesting 101',
+                text: 'Knowing exactly when to pick your mushrooms for maximum flavor, medicinal value, and shelf life. Harvesting just before the caps fully uncurl ensures the best texture and prevents spore drop.',
+                image: 'assets/images/Harvesting 101.png'
+            },
+            'second-flush': {
+                title: 'Getting a Second Flush',
+                text: 'How to rehydrate your block after the first harvest to get multiple flushes from a single kit. By soaking the block in cold water, you simulate autumn rains and trigger another round of fruiting.',
+                image: 'assets/images/Getting a Second Flush.png'
+            },
+            'agar': {
+                title: 'Agar Work & Cloning',
+                text: 'Isolate the best genetics by cloning store-bought or wild mushrooms on agar plates in a sterile environment. Agar work allows you to secure clean cultures and bypass the unpredictable nature of multi-spore inoculation.',
+                image: 'assets/images/Agar Work & Cloning.png'
+            },
+            'grain': {
+                title: 'Making Grain Spawn',
+                text: 'Prep, sterilize, and inoculate your own rye berries or oats to expand your mycelial network. Grain spawn acts as the nutrient-dense carrier that will eventually be mixed into your bulk fruiting substrate.',
+                image: 'assets/images/Making Grain Spawn.png'
+            },
+            'masters-mix': {
+                title: "Master's Mix Recipe",
+                text: 'Learn the optimal ratio of hardwood sawdust and soy hulls for massive yields of wood-loving species. This 50/50 mix provides the perfect balance of carbon and nitrogen for phenomenal fruiting blocks.',
+                image: 'assets/images/Master\'s Mix Recipe.png'
+            },
+            'greenhouse': {
+                title: 'Automated Greenhouses',
+                text: 'Building a "Martha Tent" with automated humidifiers and exhaust fans for complete climate control. Automation takes the daily maintenance out of growing, allowing for consistent commercial-level yields.',
+                image: 'assets/images/Automated Greenhouses.png'
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const guideId = urlParams.get('id');
+
+        if (guideId && guidesData[guideId]) {
+            const data = guidesData[guideId];
+            document.getElementById('guide-title').textContent = data.title;
+            document.getElementById('guide-subtitle').textContent = data.title + ' Overview';
+            document.getElementById('guide-overview').innerHTML = '<p class="reveal">' + data.text + '</p>';
+            document.getElementById('guide-image').src = data.image;
+        }
+
         // Simple FAQ toggle
         const faqItems = document.querySelectorAll('.faq-question');
         faqItems.forEach(item => {
@@ -328,3 +310,8 @@
     </script>
 </body>
 </html>
+
+
+
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -16,7 +16,7 @@
     
     <style>
         .page-header {
-            padding: 150px 0 80px;
+            padding: 220px 0 150px;
             background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
             color: #fff;
             text-align: center;
@@ -77,14 +77,18 @@
                 <a href="community.html" class="nav-link">Community</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
-                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
-                <div class="hamburger">
-                    <span></span><span></span><span></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -93,7 +97,7 @@
     <section class="page-header reveal">
         <div class="container">
             <h1>Growing Guides & Education</h1>
-            <p class="breadcrumb"><a href="index.html">Home</a> / Growing Guides</p>
+
         </div>
     </section>
 
@@ -103,35 +107,35 @@
             <h2 class="text-center mb-4 reveal">Beginner Guides</h2>
             <div class="grid grid-4">
                 <div class="card reveal">
-                    <img src="https://images.unsplash.com/photo-1629206584213-94c3dc00fa1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <img src="assets/images/Kit Setup Basics.png" alt="Kit Setup Basics" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Kit Setup Basics</h3>
                         <p class="card-text">Learn how to properly open, mist, and care for your first growing kit.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=kit-setup" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <img src="assets/images/Understanding Humidity.png" alt="Understanding Humidity" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Understanding Humidity</h3>
                         <p class="card-text">Why moisture matters and how to build a simple fruiting chamber.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=humidity" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <img src="assets/images/Harvesting 101.png" alt="Harvesting 101" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Harvesting 101</h3>
                         <p class="card-text">Knowing when to pick your mushrooms for maximum flavor and shelf life.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=harvesting" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Guide" class="card-img-top">
+                    <img src="assets/images/Getting a Second Flush.png" alt="Getting a Second Flush" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Getting a Second Flush</h3>
                         <p class="card-text">How to rehydrate your block to get more mushrooms after the first harvest.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=second-flush" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
             </div>
@@ -144,35 +148,35 @@
             <h2 class="text-center mb-4 reveal">Advanced Techniques</h2>
             <div class="grid grid-4">
                 <div class="card reveal">
-                    <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Agar" class="card-img-top">
+                    <img src="assets/images/Agar Work & Cloning.png" alt="Agar Work & Cloning" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Agar Work & Cloning</h3>
                         <p class="card-text">Isolate the best genetics by cloning store-bought or wild mushrooms on agar.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=agar" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.1s;">
-                    <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Grain" class="card-img-top">
+                    <img src="assets/images/Making Grain Spawn.png" alt="Making Grain Spawn" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Making Grain Spawn</h3>
                         <p class="card-text">Prep, sterilize, and inoculate your own rye berries or oats.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=grain" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.2s;">
-                    <img src="https://images.unsplash.com/photo-1605807646983-377bc5a76493?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Substrate" class="card-img-top">
+                    <img src="assets/images/Master's Mix Recipe.png" alt="Master's Mix Recipe" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Master's Mix Recipe</h3>
                         <p class="card-text">The optimal ratio of hardwood sawdust and soy hulls for massive yields.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=masters-mix" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
                 <div class="card reveal" style="transition-delay: 0.3s;">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Martha Tent" class="card-img-top">
+                    <img src="assets/images/Automated Greenhouses.png" alt="Automated Greenhouses" class="card-img-top">
                     <div class="card-body">
                         <h3 class="card-title">Automated Greenhouses</h3>
                         <p class="card-text">Building a "Martha Tent" with automated humidifiers and exhaust fans.</p>
-                        <a href="guide-details.html" class="btn btn-outline" style="align-self: flex-start;">Read Guide</a>
+                        <a href="guide-details.html?id=greenhouse" class="btn btn-outline" style="align-self: center;">Read Guide</a>
                     </div>
                 </div>
             </div>
@@ -217,35 +221,35 @@
             <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 30px;">
                 <div class="reveal">
                     <div class="video-container">
-                        <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Video Thumbnail">
+                        <img src="assets/images/Complete Guide to Growing Oyster Mushrooms.png" alt="Complete Guide to Growing Oyster Mushrooms">
                         <div class="play-button"><i class="fa-solid fa-play"></i></div>
                     </div>
                     <h3 class="mt-2" style="margin-top: 15px;">Complete Guide to Growing Oyster Mushrooms</h3>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 20px;">
                     <div class="reveal" style="display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
-                        <img src="https://images.unsplash.com/photo-1583335513577-224b58406bc1?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <img src="assets/images/Lion's Mane Care.png" alt="Lion's Mane Care" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
                         <div>
                             <h4 style="font-size: 1rem; margin-bottom: 5px;">Lion's Mane Care</h4>
                             <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 5:24</p>
                         </div>
                     </div>
                     <div class="reveal" style="transition-delay: 0.1s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
-                        <img src="https://images.unsplash.com/photo-1517594422361-5e18d6a7c3ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <img src="assets/images/Shiitake Log Setup.png" alt="Shiitake Log Setup" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
                         <div>
                             <h4 style="font-size: 1rem; margin-bottom: 5px;">Shiitake Log Setup</h4>
                             <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 8:12</p>
                         </div>
                     </div>
                     <div class="reveal" style="transition-delay: 0.2s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
-                        <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <img src="assets/images/Sterile Lab Work.png" alt="Sterile Lab Work" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
                         <div>
                             <h4 style="font-size: 1rem; margin-bottom: 5px;">Sterile Lab Work</h4>
                             <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 12:45</p>
                         </div>
                     </div>
                     <div class="reveal" style="transition-delay: 0.3s; display: flex; gap: 15px; align-items: center; background: var(--bg-card); padding: 10px; border-radius: 12px;">
-                        <img src="https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Thumb" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
+                        <img src="assets/images/Agar Pouring.png" alt="Agar Pouring" style="width: 100px; height: 70px; object-fit: cover; border-radius: 8px;">
                         <div>
                             <h4 style="font-size: 1rem; margin-bottom: 5px;">Agar Pouring</h4>
                             <p style="font-size: 0.8rem; margin: 0;"><i class="fa-solid fa-clock"></i> 10:30</p>
@@ -280,7 +284,6 @@
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -322,3 +325,9 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
+
+
+
+

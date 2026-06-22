@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Dark Mode Variables & Overrides
    ========================================================================== */
 body.dark-mode {
@@ -32,10 +32,15 @@ body.dark-mode .navbar {
   border-bottom: 1px solid var(--glass-border);
 }
 
-body.dark-mode .nav-menu {
-  background: var(--bg-main); /* For mobile menu */
-}
+
 
 body.dark-mode .hamburger span {
   background-color: var(--text-main);
 }
+
+body.dark-mode .hero-content h1 { text-shadow: none; color: #fff; }
+
+body.dark-mode .hero-content p { color: #fff; text-shadow: none; }
+
+body.dark-mode .btn-secondary:hover { filter: brightness(1.2); }
+

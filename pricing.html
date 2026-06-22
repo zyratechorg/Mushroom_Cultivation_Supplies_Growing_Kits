@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
@@ -16,7 +16,7 @@
     
     <style>
         .page-header {
-            padding: 150px 0 80px;
+            padding: 220px 0 150px;
             background: linear-gradient(rgba(47, 82, 51, 0.8), rgba(47, 82, 51, 0.9)), url('https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3') center/cover;
             color: #fff;
             text-align: center;
@@ -140,14 +140,18 @@
                 <a href="community.html" class="nav-link">Community</a>
                 <a href="pricing.html" class="nav-link" style="color: var(--primary-color);">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="dark-mode-toggle"><i class="fa-solid fa-moon"></i></button>
-                <button id="rtl-toggle" style="font-size: 1rem; font-weight: bold;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
-                <div class="hamburger">
-                    <span></span><span></span><span></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -156,7 +160,7 @@
     <section class="page-header reveal">
         <div class="container">
             <h1>Subscription Plans</h1>
-            <p class="breadcrumb"><a href="index.html">Home</a> / Pricing</p>
+
             <p style="color: #ddd; max-width: 600px; margin: 10px auto 0;">Get monthly deliveries of premium genetics, fresh spawn, and cultivation supplies right to your door.</p>
         </div>
     </section>
@@ -174,10 +178,10 @@
                         <li><i class="fa-solid fa-check"></i> 1 Growing Kit per month</li>
                         <li><i class="fa-solid fa-check"></i> Basic Community Access</li>
                         <li><i class="fa-solid fa-check"></i> Digital Growing Guides</li>
-                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> No Agar Plates</li>
-                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> Standard Support</li>
+                        <li><i class="fa-solid fa-xmark" style="color: var(--text-muted);"></i> No Agar Plates</li>
+                        <li><i class="fa-solid fa-xmark" style="color: var(--text-muted);"></i> Standard Support</li>
                     </ul>
-                    <a href="#" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                    <a href="#" class="btn btn-outline" style="width: 100%; margin-top: auto;">Subscribe</a>
                 </div>
                 
                 <!-- Hobby Grower Plan -->
@@ -190,9 +194,9 @@
                         <li><i class="fa-solid fa-check"></i> 1 Liquid Culture Syringe</li>
                         <li><i class="fa-solid fa-check"></i> Premium Forum Access</li>
                         <li><i class="fa-solid fa-check"></i> Priority Email Support</li>
-                        <li><i class="fa-solid fa-xmark" style="color: #ccc;"></i> No Bulk Substrate</li>
+                        <li><i class="fa-solid fa-xmark" style="color: var(--text-muted);"></i> No Bulk Substrate</li>
                     </ul>
-                    <a href="#" class="btn btn-primary" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                    <a href="#" class="btn btn-primary" style="width: 100%; margin-top: auto;">Subscribe</a>
                 </div>
                 
                 <!-- Small Farm Plan -->
@@ -207,7 +211,7 @@
                         <li><i class="fa-solid fa-check"></i> Wholesale Marketplace Access</li>
                         <li><i class="fa-solid fa-check"></i> 24/7 Phone Support</li>
                     </ul>
-                    <a href="#" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Subscribe</a>
+                    <a href="#" class="btn btn-outline" style="width: 100%; margin-top: auto;">Subscribe</a>
                 </div>
 
                 <!-- Commercial Plan -->
@@ -222,7 +226,7 @@
                         <li><i class="fa-solid fa-check"></i> Farm Setup Consulting</li>
                         <li><i class="fa-solid fa-check"></i> Dedicated Account Manager</li>
                     </ul>
-                    <a href="contact.html" class="btn btn-outline" style="width: 100%; align-self: flex-start;">Contact Sales</a>
+                    <a href="contact.html" class="btn btn-outline" style="width: 100%; margin-top: auto;">Contact Sales</a>
                 </div>
             </div>
         </div>
@@ -253,7 +257,7 @@
                         </tr>
                         <tr>
                             <td>Liquid Cultures</td>
-                            <td><i class="fa-solid fa-minus" style="color: #ccc;"></i></td>
+                            <td><i class="fa-solid fa-minus" style="color: var(--text-muted);"></i></td>
                             <td>1/month</td>
                             <td>3/month</td>
                             <td>10+/month</td>
@@ -325,7 +329,6 @@
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -386,3 +389,9 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+

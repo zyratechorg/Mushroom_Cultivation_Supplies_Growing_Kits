@@ -1,27 +1,26 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MycoCraft Premium | Next-Gen Mushroom Cultivation</title>
-    <meta name="description" content="Discover premium gourmet and medicinal mushroom growing kits. Experience the future of mycology with MycoCraft.">
-    
+    <meta name="description"
+        content="Discover premium gourmet and medicinal mushroom growing kits. Experience the future of mycology with MycoCraft.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
-    
+
     <style>
         /* Premium Home 2 Styles */
-        body { background-color: #0A0A0A; color: #fff; }
-        .navbar { background: rgba(10, 10, 10, 0.8); border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .nav-link { color: #f0f0f0; }
-        .navbar .logo { color: var(--secondary-color); }
-        
+
         .hero-premium {
             min-height: 100vh;
             position: relative;
@@ -31,18 +30,29 @@
             justify-content: center;
             text-align: center;
         }
+
         .parallax-bg {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background: url('assets/images/home2-hero.png') center/cover no-repeat;
             opacity: 0.4;
             z-index: -2;
             animation: slowZoom 20s infinite alternate;
         }
+
         @keyframes slowZoom {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.1); }
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
         }
+
         .floating-layer {
             position: absolute;
             z-index: -1;
@@ -50,62 +60,108 @@
             height: 100%;
             pointer-events: none;
         }
+
         .floating-layer img {
             position: absolute;
             animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
         }
-        .f1 { top: 20%; left: 10%; width: 150px; animation-delay: 0s; }
-        .f2 { top: 60%; right: 15%; width: 200px; animation-delay: 2s; }
-        .f3 { bottom: 10%; left: 20%; width: 120px; animation-delay: 4s; }
-        
+
+        .f1 {
+            top: 20%;
+            left: 10%;
+            width: 150px;
+            animation-delay: 0s;
+        }
+
+        .f2 {
+            top: 60%;
+            right: 15%;
+            width: 200px;
+            animation-delay: 2s;
+        }
+
+        .f3 {
+            bottom: 10%;
+            left: 20%;
+            width: 120px;
+            animation-delay: 4s;
+        }
+
         @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
         }
-        
+
         .hero-content h1 {
             font-size: 5rem;
-            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--primary-color);
             margin-bottom: 20px;
         }
-        .hero-content p { font-size: 1.5rem; color: #ccc; max-width: 800px; margin: 0 auto 40px; }
-        
-        .card-dark {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            color: #fff;
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #111;
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto 40px;
         }
-        .card-dark .card-title { color: #fff; }
-        .card-dark .card-text { color: #aaa; }
-        
+
+        .card-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+        }
+
+        .card-dark .card-title {
+            color: var(--text-main);
+        }
+
+        .card-dark .card-text {
+            color: var(--text-light);
+        }
+
         .glass-panel {
             background: rgba(255, 255, 255, 0.05);
             border-radius: 20px;
             padding: 60px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(20px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             position: relative;
             overflow: hidden;
         }
+
         .glass-panel::before {
             content: '';
             position: absolute;
-            top: -50%; left: -50%;
-            width: 200%; height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
             animation: rotate 10s linear infinite;
         }
-        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
 
         .card-3d {
             perspective: 1000px;
             background: transparent;
         }
+
         .card-3d-inner {
             position: relative;
             width: 100%;
@@ -113,16 +169,20 @@
             transition: transform 0.8s;
             transform-style: preserve-3d;
         }
-        .card-3d:hover .card-3d-inner { transform: rotateY(18deg) rotateX(10deg); }
+
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(18deg) rotateX(10deg);
+        }
+
         .card-3d-front {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-            border: 1px solid rgba(255,255,255,0.2);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 20px;
             padding: 30px;
             backdrop-filter: blur(10px);
             height: 100%;
         }
-        
+
         /* Interactive Journey */
         .journey-step {
             display: flex;
@@ -130,15 +190,72 @@
             gap: 40px;
             margin-bottom: 60px;
         }
-        .journey-step:nth-child(even) { flex-direction: row-reverse; }
-        .journey-img { flex: 1; border-radius: 20px; overflow: hidden; }
-        .journey-img img { width: 100%; height: 300px; object-fit: cover; transition: transform 0.5s; }
-        .journey-step:hover .journey-img img { transform: scale(1.05); }
-        .journey-text { flex: 1; }
-        .journey-text h3 { font-size: 2rem; color: var(--secondary-color); }
+
+        .journey-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .journey-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .journey-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .journey-step:hover .journey-img img {
+            transform: scale(1.05);
+        }
+
+        .journey-text {
+            flex: 1;
+        }
+
+        .journey-text h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Functional Fungi 3D Cards */
+        .fungi-container {
+            perspective: 1200px;
+        }
+
+        .fungi-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .fungi-card:hover {
+            transform: translateY(-15px) rotateX(10deg) rotateY(-5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+
+        .fungi-card h4 {
+            transform: translateZ(30px);
+            margin-bottom: 15px;
+        }
+
+        .fungi-card p {
+            transform: translateZ(20px);
+            margin: 0;
+        }
     </style>
 </head>
-<body class="dark-mode">
+
+<body>
 
     <!-- Navbar -->
     <nav class="navbar">
@@ -148,22 +265,25 @@
             </a>
             <div class="nav-menu">
                 <a href="index.html" class="nav-link">Home 1</a>
-                <a href="home-2.html" class="nav-link" style="color: var(--secondary-color);">Home 2</a>
+                <a href="home-2.html" class="nav-link active">Home 2</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="products.html" class="nav-link">Products</a>
                 <a href="growing-guides.html" class="nav-link">Growing Guides</a>
                 <a href="community.html" class="nav-link">Community</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-controls">
-                <button id="rtl-toggle" aria-label="Toggle RTL" style="font-size: 1rem; font-weight: bold; color: #fff;">RTL</button>
-                <a href="login.html" class="btn btn-outline" style="padding: 8px 20px; font-size: 0.9rem; color: #fff; border-color: #fff;">Login</a>
-                <div class="hamburger">
-                    <span style="background: #fff;"></span>
-                    <span style="background: #fff;"></span>
-                    <span style="background: #fff;"></span>
+            
+                                <div class="nav-controls">
+                    <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+                    <button id="rtl-toggle" aria-label="Toggle RTL"><i class="fa-solid fa-right-left"></i></button>
+                    <a href="cart.html" aria-label="Cart" style="color: var(--text-main); font-size: 1.2rem; display: flex; align-items: center;"><i class="fa-solid fa-cart-shopping"></i></a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Login</a>
                 </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -173,46 +293,58 @@
         <div class="parallax-bg"></div>
         <div class="container hero-content reveal" style="z-index: 2;">
             <h1>Future of Fungi</h1>
-            <p>Elevate your mycology experience with next-generation cultivation technology and premium gourmet genetics.</p>
-            <a href="products.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">Explore Collection</a>
+            <p>Elevate your mycology experience with next-generation cultivation technology and premium gourmet
+                genetics.</p>
+            <a href="products.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 40px;">Explore
+                Collection</a>
         </div>
     </section>
 
     <!-- Premium Gourmet Collection -->
-    <section class="section" style="background: #0F0F0F;">
+    <section class="section">
         <div class="container">
-            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem; color: #fff;">Premium Master Cultures</h2>
+            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem;">Premium Master Cultures</h2>
             <div class="grid grid-4">
                 <div class="card card-dark reveal">
-                    <img src="assets/images/Pink Oyster Master.png" alt="Pink Oyster Master" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
+                    <img src="assets/images/Pink Oyster Master.png" alt="Pink Oyster Master" class="card-img-top"
+                        style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
                     <div class="card-body">
                         <h3 class="card-title">Pink Oyster Master</h3>
-                        <p class="card-text">Vibrant, aggressive growth. Optimized for high-yield indoor farming environments.</p>
-                        <a href="product-details.html" class="btn btn-outline" style="color: var(--secondary-color); border-color: var(--secondary-color); align-self: center;">Purchase</a>
+                        <p class="card-text">Vibrant, aggressive growth. Optimized for high-yield indoor farming
+                            environments.</p>
+                        <a href="products.html" class="btn btn-outline"
+                            style="color: #fff; border-color: var(--secondary-color); align-self: center;">Purchase</a>
                     </div>
                 </div>
                 <div class="card card-dark reveal" style="transition-delay: 0.1s;">
-                    <img src="assets/images/Lion's Mane Supreme.png" alt="Lion's Mane Supreme" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
+                    <img src="assets/images/Lion's Mane Supreme.png" alt="Lion's Mane Supreme" class="card-img-top"
+                        style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
                     <div class="card-body">
                         <h3 class="card-title">Lion's Mane Supreme</h3>
                         <p class="card-text">Selected for dense fruiting bodies and maximum neurological benefits.</p>
-                        <a href="product-details.html" class="btn btn-outline" style="color: var(--secondary-color); border-color: var(--secondary-color); align-self: center;">Purchase</a>
+                        <a href="products.html" class="btn btn-outline"
+                            style="color: #fff; border-color: var(--secondary-color); align-self: center;">Purchase</a>
                     </div>
                 </div>
                 <div class="card card-dark reveal" style="transition-delay: 0.2s;">
-                    <img src="assets/images/Golden Enoki Core.png" alt="Golden Enoki Core" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
+                    <img src="assets/images/Golden Enoki Core.png" alt="Golden Enoki Core" class="card-img-top"
+                        style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
                     <div class="card-body">
                         <h3 class="card-title">Golden Enoki Core</h3>
                         <p class="card-text">Rare culinary delight, perfectly adapted for controlled climate boxes.</p>
-                        <a href="product-details.html" class="btn btn-outline" style="color: var(--secondary-color); border-color: var(--secondary-color); align-self: center;">Purchase</a>
+                        <a href="products.html" class="btn btn-outline"
+                            style="color: #fff; border-color: var(--secondary-color); align-self: center;">Purchase</a>
                     </div>
                 </div>
                 <div class="card card-dark reveal" style="transition-delay: 0.3s;">
-                    <img src="assets/images/Reishi Antler Strain.png" alt="Reishi Antler Strain" class="card-img-top" style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
+                    <img src="assets/images/Reishi Antler Strain.png" alt="Reishi Antler Strain" class="card-img-top"
+                        style="width: 100%; height: 250px; object-fit: cover; display: block;" loading="lazy">
                     <div class="card-body">
                         <h3 class="card-title">Reishi Antler Strain</h3>
-                        <p class="card-text">Specialized genetics for growing unique, potent Reishi antlers in low-oxygen.</p>
-                        <a href="product-details.html" class="btn btn-outline" style="color: var(--secondary-color); border-color: var(--secondary-color); align-self: center;">Purchase</a>
+                        <p class="card-text">Specialized genetics for growing unique, potent Reishi antlers in
+                            low-oxygen.</p>
+                        <a href="products.html" class="btn btn-outline"
+                            style="color: #fff; border-color: var(--secondary-color); align-self: center;">Purchase</a>
                     </div>
                 </div>
             </div>
@@ -220,55 +352,62 @@
     </section>
 
     <!-- Interactive Cultivation Journey -->
-    <section class="section" style="background: #151515;">
+    <section class="section">
         <div class="container">
-            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem; color: #fff;">The Cultivation Journey</h2>
-            
+            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem;">The Cultivation Journey</h2>
+
             <div class="journey-step reveal">
                 <div class="journey-img">
-                    <img src="https://images.unsplash.com/photo-1590080825313-5f07a7bc9b68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lab Work">
+                    <img src="assets/images/Genetic Selection.png" alt="Lab Work">
                 </div>
                 <div class="journey-text">
                     <h3>1. Genetic Selection</h3>
-                    <p>We start in our Class 100 cleanroom, isolating the most vigorous rhizomorphic mycelium to ensure your kits colonize lightning fast and resist contamination.</p>
+                    <p>We start in our Class 100 cleanroom, isolating the most vigorous rhizomorphic mycelium to ensure
+                        your kits colonize lightning fast and resist contamination.</p>
                 </div>
             </div>
 
             <div class="journey-step reveal">
                 <div class="journey-img">
-                    <img src="https://images.unsplash.com/photo-1611078703770-e4b2d398f6aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Incubation">
+                    <img src="assets/images/Master Incubation.png" alt="Incubation">
                 </div>
                 <div class="journey-text">
                     <h3>2. Master Incubation</h3>
-                    <p>Our proprietary grain and wood blends provide the ultimate nutritional profile. Kept in climate-controlled dark rooms, the mycelium builds energy for the final bloom.</p>
+                    <p>Our proprietary grain and wood blends provide the ultimate nutritional profile. Kept in
+                        climate-controlled dark rooms, the mycelium builds energy for the final bloom.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Medicinal Mushroom Benefits Glassmorphism -->
-    <section class="section" style="background: url('https://images.unsplash.com/photo-1508182314998-3bd49473002f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover; position: relative;">
-        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7);"></div>
-        <div class="container relative reveal" style="position: relative; z-index: 2;">
-            <div class="glass-panel text-center">
-                <h2 style="font-size: 2.5rem; color: #fff;">The Power of Functional Fungi</h2>
-                <p style="font-size: 1.2rem; color: #ddd; max-width: 700px; margin: 0 auto 30px;">Harness the ancient wisdom of medicinal mushrooms. Our specialized kits bring nature's pharmacy directly to your home laboratory.</p>
-                <div class="grid grid-4" style="gap: 20px; text-align: left;">
-                    <div>
-                        <h4 style="color: var(--secondary-color);">Cognitive Focus</h4>
-                        <p style="font-size: 0.9rem;">Lion's mane stimulates nerve growth factor (NGF).</p>
+    <section class="section">
+        <div class="container reveal">
+            <div class="glass text-center" style="padding: 60px 40px; border-radius: 30px;">
+                <h2 style="font-size: 3rem; margin-bottom: 20px;">The Power of Functional Fungi</h2>
+                <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 50px; line-height: 1.8;">Harness the
+                    ancient wisdom of medicinal mushrooms. Our specialized kits bring nature's pharmacy directly to your
+                    home laboratory.</p>
+                <div class="grid grid-4 fungi-container" style="gap: 30px; text-align: left;">
+                    <div class="fungi-card">
+                        <h4 style="color: var(--primary-color); font-size: 1.3rem;">Cognitive Focus</h4>
+                        <p style="font-size: 1rem; color: var(--text-muted);">Lion's mane stimulates nerve growth factor
+                            (NGF).</p>
                     </div>
-                    <div>
-                        <h4 style="color: var(--secondary-color);">Immune Defense</h4>
-                        <p style="font-size: 0.9rem;">Turkey Tail is packed with powerful polysaccharopeptides.</p>
+                    <div class="fungi-card">
+                        <h4 style="color: var(--primary-color); font-size: 1.3rem;">Immune Defense</h4>
+                        <p style="font-size: 1rem; color: var(--text-muted);">Turkey Tail is packed with powerful
+                            polysaccharopeptides.</p>
                     </div>
-                    <div>
-                        <h4 style="color: var(--secondary-color);">Energy Boost</h4>
-                        <p style="font-size: 0.9rem;">Cordyceps enhances cellular energy production naturally.</p>
+                    <div class="fungi-card">
+                        <h4 style="color: var(--primary-color); font-size: 1.3rem;">Energy Boost</h4>
+                        <p style="font-size: 1rem; color: var(--text-muted);">Cordyceps enhances cellular energy
+                            production naturally.</p>
                     </div>
-                    <div>
-                        <h4 style="color: var(--secondary-color);">Stress Relief</h4>
-                        <p style="font-size: 0.9rem;">Reishi helps adapt to stress and promotes deep sleep.</p>
+                    <div class="fungi-card">
+                        <h4 style="color: var(--primary-color); font-size: 1.3rem;">Stress Relief</h4>
+                        <p style="font-size: 1rem; color: var(--text-muted);">Reishi helps adapt to stress and promotes
+                            deep sleep.</p>
                     </div>
                 </div>
             </div>
@@ -276,43 +415,54 @@
     </section>
 
     <!-- Growing Environment Showcase 3D Cards -->
-    <section class="section" style="background: #0A0A0A;">
+    <section class="section">
         <div class="container">
-            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem; color: #fff;">High-Tech Environments</h2>
+            <h2 class="text-center mb-4 reveal" style="font-size: 2.5rem;">High-Tech Environments</h2>
             <div class="grid grid-4">
                 <div class="card-3d reveal">
                     <div class="card-3d-inner">
                         <div class="card-3d-front text-center">
-                            <i class="fa-solid fa-temperature-half fa-3x mb-1" style="color: var(--secondary-color);"></i>
+                            <img src="assets/images/climate-control.svg" alt="Climate Control Icon" width="64"
+                                height="64"
+                                style="margin: 0 auto 15px auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
                             <h3>Climate Control</h3>
-                            <p style="color: #aaa;">Automated humidity and temp sensors ensure perfect fruiting conditions.</p>
+                            <p style="color: var(--text-muted);">Automated humidity and temp sensors ensure perfect fruiting
+                                conditions.</p>
                         </div>
                     </div>
                 </div>
                 <div class="card-3d reveal" style="transition-delay: 0.1s;">
                     <div class="card-3d-inner">
                         <div class="card-3d-front text-center">
-                            <i class="fa-solid fa-wind fa-3x mb-1" style="color: var(--secondary-color);"></i>
+                            <img src="assets/images/hepa-filtration.svg" alt="HEPA Filtration Icon" width="64"
+                                height="64"
+                                style="margin: 0 auto 15px auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
                             <h3>HEPA Filtration</h3>
-                            <p style="color: #aaa;">Hospital-grade air filtering for zero-contamination laboratory spaces.</p>
+                            <p style="color: var(--text-muted);">Hospital-grade air filtering for zero-contamination laboratory
+                                spaces.</p>
                         </div>
                     </div>
                 </div>
                 <div class="card-3d reveal" style="transition-delay: 0.2s;">
                     <div class="card-3d-inner">
                         <div class="card-3d-front text-center">
-                            <i class="fa-solid fa-lightbulb fa-3x mb-1" style="color: var(--secondary-color);"></i>
+                            <img src="assets/images/spectrum-lighting.svg" alt="Spectrum Lighting Icon" width="64"
+                                height="64"
+                                style="margin: 0 auto 15px auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
                             <h3>Spectrum Lighting</h3>
-                            <p style="color: #aaa;">Specific LED wavelengths tailored to trigger robust mushroom pinsets.</p>
+                            <p style="color: var(--text-muted);">Specific LED wavelengths tailored to trigger robust mushroom
+                                pinsets.</p>
                         </div>
                     </div>
                 </div>
                 <div class="card-3d reveal" style="transition-delay: 0.3s;">
                     <div class="card-3d-inner">
                         <div class="card-3d-front text-center">
-                            <i class="fa-solid fa-flask fa-3x mb-1" style="color: var(--secondary-color);"></i>
+                            <img src="assets/images/sterile-tech.svg" alt="Sterile Tech Icon" width="64" height="64"
+                                style="margin: 0 auto 15px auto; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
                             <h3>Sterile Tech</h3>
-                            <p style="color: #aaa;">Autoclaves and flow hoods for true professional-level spawn generation.</p>
+                            <p style="color: var(--text-muted);">Autoclaves and flow hoods for true professional-level spawn
+                                generation.</p>
                         </div>
                     </div>
                 </div>
@@ -321,30 +471,34 @@
     </section>
 
     <!-- Community Marketplace CTA -->
-    <section class="section text-center reveal" style="background: linear-gradient(135deg, var(--primary-color), #000); color: #fff;">
+    <section class="section text-center reveal"
+        style="background: linear-gradient(135deg, var(--primary-color), #000); color: #fff;">
         <div class="container">
             <h2 style="font-size: 3rem; margin-bottom: 20px; color: #fff;">Join the Myco Network</h2>
-            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: #eee;">Connect with thousands of urban farmers. Trade genetics, share setups, and sell your gourmet harvests on our exclusive marketplace.</p>
-            <a href="register.html" class="btn" style="background: #fff; color: var(--primary-color); font-size: 1.1rem;">Enter Marketplace</a>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; color: #eee;">Connect with thousands of
+                urban farmers. Trade genetics, share setups, and sell your gourmet harvests on our exclusive
+                marketplace.</p>
+            <a href="register.html" class="btn"
+                style="background: #fff; color: var(--primary-color); font-size: 1.1rem;">Enter Marketplace</a>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer" style="background: #050505; border-top: 1px solid #222;">
+    <footer class="footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
                     <a href="index.html" class="logo" style="margin-bottom: 20px;">
                         <i class="fa-solid fa-seedling"></i> MycoCraft
                     </a>
-                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a sustainable future.</p>
+                    <p>Empowering growers with premium mushroom cultivation supplies, kits, and education for a
+                        sustainable future.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
                         <a href="#"><i class="fa-brands fa-instagram"></i></a>
                         <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
                         <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -385,4 +539,7 @@
 
     <script src="assets/js/main.js"></script>
 </body>
+
 </html>
+
+
