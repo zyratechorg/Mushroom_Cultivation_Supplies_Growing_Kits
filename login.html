@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -102,14 +102,41 @@
         .divider:not(:empty)::before { margin-right: .25em; }
         .divider:not(:empty)::after { margin-left: .25em; }
 
+        .top-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
         @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .top-controls {
+                position: static;
+                justify-content: flex-end;
+                margin-bottom: 20px;
+                width: 100%;
+                max-width: 450px;
+            }
             .login-box { padding: 30px; }
+            .options {
+                flex-direction: row;
+                justify-content: space-between;
+                font-size: 0.8rem;
+                gap: 5px;
+            }
         }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
-    <div style="position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 100;">
+    <div class="top-controls">
         <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-moon"></i></button>
         <button id="rtl-toggle" aria-label="Toggle RTL" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-right-left"></i></button>
     </div>
@@ -156,7 +183,7 @@
         </div>
         
         <p class="text-center" style="margin-top: 30px;">
-            Don't have an account? <a href="register.html" style="font-weight: 600;">Sign up</a>
+            Don't have an account? <a href="register.html" style="font-weight: 500;">Sign up</a>
         </p>
         
 
@@ -187,6 +214,8 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
 
 
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -53,14 +53,14 @@
             padding: 5px 15px;
             border-radius: 20px;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 500;
         }
         .pricing-card:hover { transform: translateY(-10px); }
         .pricing-card.popular:hover { transform: scale(1.05) translateY(-10px); }
         
         .price-amount {
             font-size: 3rem;
-            font-weight: bold;
+            font-weight: 500;
             color: var(--text-main);
             margin: 20px 0;
             font-family: var(--font-heading);
@@ -96,7 +96,7 @@
             border-bottom: 1px solid var(--border-color);
             text-align: center;
         }
-        .compare-table th { background: rgba(0,0,0,0.02); font-weight: 600; color: var(--text-main); }
+        .compare-table th { background: rgba(0,0,0,0.02); font-weight: 500; color: var(--text-main); }
         .compare-table td:first-child, .compare-table th:first-child { text-align: left; }
         html[dir="rtl"] .compare-table td:first-child, html[dir="rtl"] .compare-table th:first-child { text-align: right; }
 
@@ -109,7 +109,7 @@
         .faq-question {
             background: var(--bg-card);
             padding: 15px 20px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             display: flex;
             justify-content: space-between;
@@ -121,7 +121,17 @@
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
         }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+                padding: 0 15px;
+                word-wrap: break-word;
+            }
+        }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -389,6 +399,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 

@@ -62,7 +62,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   margin-bottom: 1rem;
   color: var(--text-main);
@@ -229,7 +229,7 @@ ul {
 .logo {
   font-family: var(--font-heading);
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--primary-color);
   display: flex;
   align-items: center;
@@ -442,22 +442,33 @@ ul {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .nav-menu {
-    position: fixed;
-    top: 70px;
+    position: absolute;
+    top: 100%;
     right: -100%;
     width: 100%;
     height: calc(100vh - 70px);
     background: var(--bg-main);
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     transition: right var(--transition-normal);
-    gap: 12px;
-    /* Reduced gap to fit all links without scrolling */
-    padding: 15px 0;
+    gap: 0px;
+    padding: 40px 30px 20px;
     overflow-y: auto;
+  }
+  
+  .nav-menu .nav-link {
+    padding: 12px 0;
+    width: 100%;
+    text-align: center;
   }
 
   .nav-menu.active {
@@ -465,12 +476,25 @@ ul {
   }
 
   .nav-controls {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto auto;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    margin-top: 10px;
+    gap: 15px;
+    margin-top: 15px;
     width: 100%;
+    padding: 0;
+  }
+
+  .nav-controls .btn {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 200px;
+    margin-top: 10px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
   }
 
   .hamburger {
@@ -485,6 +509,19 @@ ul {
 
   h1 {
     font-size: 2.5rem;
+  }
+
+  .footer {
+    text-align: center;
+  }
+
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col .logo,
+  .social-icons {
+    justify-content: center;
   }
 }
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -60,7 +60,29 @@
             gap: 15px;
         }
         .standards-list i { color: var(--accent-color); font-size: 1.2rem; }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 250px;
+                margin: 0 !important;
+            }
+        }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -212,8 +234,10 @@
         <div class="container glass" style="padding: 60px; max-width: 800px;">
             <h2>Ready to Start Your Grow?</h2>
             <p class="mb-3">Explore our shop for beginner-friendly kits or professional lab supplies.</p>
-            <a href="products.html" class="btn btn-primary">Shop Now</a>
-            <a href="contact.html" class="btn btn-outline" style="margin-left: 10px;">Contact Us</a>
+            <div class="cta-buttons">
+                <a href="products.html" class="btn btn-primary">Shop Now</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
         </div>
     </section>
 
@@ -273,6 +297,7 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
 
 
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -48,7 +48,7 @@
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            font-weight: bold;
+            font-weight: 500;
             flex-shrink: 0;
         }
         
@@ -61,7 +61,7 @@
         .faq-question {
             background: var(--bg-card);
             padding: 15px 20px;
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             display: flex;
             justify-content: space-between;
@@ -73,7 +73,17 @@
             border-top: 1px solid var(--border-color);
             color: var(--text-muted);
         }
+
+        @media (max-width: 768px) {
+            .step-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -310,6 +320,8 @@
     </script>
 </body>
 </html>
+
+
 
 
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -68,7 +68,7 @@
         
         .cart-item-price {
             color: var(--primary-color);
-            font-weight: 600;
+            font-weight: 500;
         }
         
         .quantity-control {
@@ -120,13 +120,22 @@
             padding-top: 20px;
             border-top: 2px solid var(--border-color);
             font-size: 1.4rem;
-            font-weight: bold;
+            font-weight: 500;
         }
         
         @media (max-width: 768px) {
             .cart-container {
                 flex-direction: column;
             }
+            .cart-items {
+                width: 100%;
+            }
+            .cart-summary {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 500px) {
             .cart-item {
                 flex-direction: column;
                 gap: 20px;
@@ -134,9 +143,6 @@
             }
             .cart-item-info {
                 flex-direction: column;
-            }
-            .cart-summary {
-                width: 100%;
             }
         }
         
@@ -151,7 +157,7 @@
             border-bottom: 1px solid var(--border-color);
         }
         .spec-table th {
-            font-weight: 600;
+            font-weight: 500;
             color: var(--text-main);
             width: 35%;
         }
@@ -167,6 +173,8 @@
             background-color: rgba(0,0,0,0.02);
         }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -227,7 +235,7 @@
                             <span>1</span>
                             <button><i class="fa-solid fa-plus"></i></button>
                         </div>
-                        <span style="font-weight: bold;">$24.99</span>
+                        <span style="font-weight: 500;">$24.99</span>
                         <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
                     </div>
                     
@@ -244,7 +252,7 @@
                             <span>2</span>
                             <button><i class="fa-solid fa-plus"></i></button>
                         </div>
-                        <span style="font-weight: bold;">$30.00</span>
+                        <span style="font-weight: 500;">$30.00</span>
                         <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
@@ -440,7 +448,7 @@
                                 <span>1</span>
                                 <button><i class="fa-solid fa-plus"></i></button>
                             </div>
-                            <span style="font-weight: bold;">${price}</span>
+                            <span style="font-weight: 500;">${price}</span>
                             <button class="cart-item-remove" aria-label="Remove item"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     `;
@@ -464,5 +472,7 @@
     </script>
 </body>
 </html>
+
+
 
 

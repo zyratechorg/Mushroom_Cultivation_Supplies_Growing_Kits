@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -58,7 +58,37 @@
             transition: all var(--transition-fast);
         }
         .play-button:hover { background: #fff; transform: translate(-50%, -50%) scale(1.1); }
+
+        .video-grid {
+            grid-template-columns: 2fr 1fr;
+        }
+
+        .troubleshoot-glass {
+            padding: 60px;
+            max-width: 900px;
+        }
+
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .troubleshoot-glass {
+                padding: 30px 15px !important;
+            }
+            .troubleshoot-cards {
+                text-align: center !important;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .troubleshoot-cards > div {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -185,10 +215,10 @@
 
     <!-- Troubleshooting Center -->
     <section class="section text-center reveal">
-        <div class="container glass" style="padding: 60px; max-width: 900px;">
+        <div class="container glass troubleshoot-glass">
             <h2>Troubleshooting Center</h2>
             <p class="mb-4">Is your kit not growing? Seeing strange colors? Don't panic! Use our interactive tool to identify common issues.</p>
-            <div class="grid grid-4 text-left">
+            <div class="grid grid-4 text-left troubleshoot-cards">
                 <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
                     <i class="fa-solid fa-droplet fa-2x mb-1" style="color: #3498db;"></i>
                     <h4>Too Dry</h4>
@@ -218,7 +248,7 @@
     <section class="section" style="background: rgba(0,0,0,0.02);">
         <div class="container">
             <h2 class="text-center mb-4 reveal">Video Masterclasses</h2>
-            <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 30px;">
+            <div class="grid video-grid" style="gap: 30px;">
                 <div class="reveal">
                     <div class="video-container">
                         <img src="assets/images/Complete Guide to Growing Oyster Mushrooms.png" alt="Complete Guide to Growing Oyster Mushrooms">
@@ -325,6 +355,7 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
 
 
 

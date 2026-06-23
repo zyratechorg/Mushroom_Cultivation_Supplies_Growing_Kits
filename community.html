@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -59,7 +59,7 @@
             margin-right: 20px;
         }
         html[dir="rtl"] .event-date { margin-right: 0; margin-left: 20px; }
-        .event-date span { display: block; font-size: 1.5rem; font-weight: bold; line-height: 1; }
+        .event-date span { display: block; font-size: 1.5rem; font-weight: 500; line-height: 1; }
         
         .gallery-grid {
             display: grid;
@@ -81,10 +81,15 @@
         
         @media (max-width: 768px) {
             .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 500px) {
             .event-item { flex-direction: column; text-align: center; }
             .event-date { margin: 0 0 15px 0; }
         }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 <body>
 
@@ -173,25 +178,25 @@
                     <i class="fa-solid fa-seedling fa-3x mb-2" style="color: var(--primary-color);"></i>
                     <h3>Beginner Q&A</h3>
                     <p style="font-size: 0.9rem; margin-bottom: 15px;">New to growing? Ask your questions here and get help from veterans.</p>
-                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" style="font-weight: 500;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="glass reveal" style="transition-delay: 0.1s; padding: 30px; text-align: center;">
                     <i class="fa-solid fa-flask fa-3x mb-2" style="color: var(--primary-color);"></i>
                     <h3>Agar & Genetics</h3>
                     <p style="font-size: 0.9rem; margin-bottom: 15px;">Deep dive into cloning, isolation, and breeding new strains.</p>
-                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" style="font-weight: 500;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="glass reveal" style="transition-delay: 0.2s; padding: 30px; text-align: center;">
                     <i class="fa-solid fa-hammer fa-3x mb-2" style="color: var(--primary-color);"></i>
                     <h3>DIY Builds</h3>
                     <p style="font-size: 0.9rem; margin-bottom: 15px;">Share your Martha tent setups, flow hoods, and fruiting chamber designs.</p>
-                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" style="font-weight: 500;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
                 <div class="glass reveal" style="transition-delay: 0.3s; padding: 30px; text-align: center;">
                     <i class="fa-solid fa-utensils fa-3x mb-2" style="color: var(--primary-color);"></i>
                     <h3>Mushroom Recipes</h3>
                     <p style="font-size: 0.9rem; margin-bottom: 15px;">Post your favorite ways to cook and preserve your harvests.</p>
-                    <a href="#" style="font-weight: 600;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#" style="font-weight: 500;">Browse Topics <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -319,6 +324,8 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
 
 
 

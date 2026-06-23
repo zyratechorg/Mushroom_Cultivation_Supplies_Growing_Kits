@@ -125,9 +125,44 @@
             line-height: 1.6;
         }
 
+        .hero-container {
+            max-width: 800px;
+            padding: 50px;
+            margin: 0 auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
         @media (max-width: 768px) {
             .feature-split {
                 flex-direction: column;
+            }
+            .hero-container {
+                padding: 20px 15px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+                word-wrap: break-word;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .feature-item-3d {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 15px;
             }
         }
 
@@ -162,6 +197,8 @@
             font-family: var(--font-body);
         }
     </style>
+
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
 
 <body>
@@ -202,11 +239,11 @@
 
     <!-- Hero Section -->
     <section class="hero reveal">
-        <div class="container" style="max-width: 800px; padding: 50px;">
+        <div class="container hero-container">
             <h1>Cultivate the Extraordinary</h1>
             <p>Premium gourmet and medicinal mushroom growing kits, supplies, and community resources for hobbyists and
                 farmers alike.</p>
-            <div style="display: flex; gap: 20px; justify-content: center;">
+            <div class="hero-buttons">
                 <a href="products.html" class="btn btn-primary">Shop Growing Kits</a>
                 <a href="about.html" class="btn btn-secondary">Learn More</a>
             </div>
