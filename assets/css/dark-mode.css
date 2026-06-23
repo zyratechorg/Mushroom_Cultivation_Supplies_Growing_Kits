@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Dark Mode Variables & Overrides
    ========================================================================== */
 body.dark-mode {
@@ -44,3 +44,11 @@ body.dark-mode .hero-content p { color: #fff; text-shadow: none; }
 
 body.dark-mode .btn-secondary:hover { filter: brightness(1.2); }
 
+
+body.dark-mode .nav-link.active, 
+body.dark-mode .nav-link:hover {
+  color: var(--accent-color);
+}
+body.dark-mode .nav-link::after {
+  background-color: var(--accent-color);
+}

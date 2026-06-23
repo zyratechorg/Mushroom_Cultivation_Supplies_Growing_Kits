@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | MycoCraft</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
-    
+
     <style>
         body {
             background: linear-gradient(135deg, var(--bg-main) 0%, var(--secondary-color) 100%);
@@ -23,26 +25,34 @@
             justify-content: center;
             padding: 40px 20px;
         }
+
         body.dark-mode {
             background: linear-gradient(135deg, var(--bg-main) 0%, #050505 100%);
         }
-        
+
         .login-box {
             background: var(--bg-card);
             border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             padding: 40px;
             width: 100%;
             max-width: 450px;
         }
-        
+
         .login-header {
             margin-bottom: 30px;
             text-align: center;
         }
-        .login-header h1 { font-size: 2rem; margin-bottom: 10px; }
-        
-        .form-group { margin-bottom: 20px; }
+
+        .login-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
         .form-control {
             width: 100%;
             padding: 15px;
@@ -53,12 +63,13 @@
             font-family: var(--font-body);
             transition: all var(--transition-fast);
         }
+
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
             box-shadow: 0 0 0 3px rgba(47, 82, 51, 0.1);
         }
-        
+
         .options {
             display: flex;
             justify-content: space-between;
@@ -66,11 +77,13 @@
             margin-bottom: 20px;
             font-size: 0.9rem;
         }
+
         .social-login {
             display: flex;
             gap: 15px;
             margin-top: 20px;
         }
+
         .social-btn {
             flex: 1;
             display: flex;
@@ -83,10 +96,24 @@
             background: var(--bg-card);
             color: var(--text-main);
             cursor: pointer;
-            transition: background var(--transition-fast);
+            transition: all var(--transition-fast);
         }
-        .social-btn:hover { background: var(--bg-main); }
-        
+
+        .social-btn i {
+            transition: transform var(--transition-fast);
+        }
+
+        .social-btn:hover {
+            background: var(--bg-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: var(--primary-color);
+        }
+
+        .social-btn:hover i {
+            transform: scale(1.2);
+        }
+
         .divider {
             display: flex;
             align-items: center;
@@ -94,13 +121,21 @@
             color: var(--text-muted);
             margin: 20px 0;
         }
-        .divider::before, .divider::after {
+
+        .divider::before,
+        .divider::after {
             content: '';
             flex: 1;
             border-bottom: 1px solid var(--border-color);
         }
-        .divider:not(:empty)::before { margin-right: .25em; }
-        .divider:not(:empty)::after { margin-left: .25em; }
+
+        .divider:not(:empty)::before {
+            margin-right: .25em;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: .25em;
+        }
 
         .top-controls {
             position: absolute;
@@ -115,6 +150,7 @@
             body {
                 flex-direction: column;
             }
+
             .top-controls {
                 position: static;
                 justify-content: flex-end;
@@ -122,7 +158,11 @@
                 width: 100%;
                 max-width: 450px;
             }
-            .login-box { padding: 30px; }
+
+            .login-box {
+                padding: 30px;
+            }
+
             .options {
                 flex-direction: row;
                 justify-content: space-between;
@@ -134,11 +174,16 @@
 
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
+
 <body>
 
     <div class="top-controls">
-        <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-moon"></i></button>
-        <button id="rtl-toggle" aria-label="Toggle RTL" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-right-left"></i></button>
+        <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"
+            style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i
+                class="fa-solid fa-moon"></i></button>
+        <button id="rtl-toggle" aria-label="Toggle RTL"
+            style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i
+                class="fa-solid fa-right-left"></i></button>
     </div>
 
     <div class="login-box reveal active">
@@ -151,46 +196,50 @@
             <h1>Sign In</h1>
             <p style="color: var(--text-muted);">Enter your email and password to login</p>
         </div>
-        
+
         <form>
             <div class="form-group">
                 <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
-                <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                <input type="email" id="email" class="form-control" placeholder="" required>
             </div>
             <div class="form-group">
                 <label for="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
                 <div style="position: relative;">
-                    <input type="password" id="password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required style="padding-right: 40px;">
-                    <i class="fa-solid fa-eye-slash" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);" onclick="togglePassword(this, 'password')"></i>
+                    <input type="password" id="password" class="form-control" placeholder="" required
+                        style="padding-right: 40px;">
+                    <i class="fa-solid fa-eye-slash"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"
+                        onclick="togglePassword(this, 'password')"></i>
                 </div>
             </div>
-            
+
             <div class="options">
                 <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
                     <input type="checkbox"> Remember me
                 </label>
                 <a href="#" style="color: var(--primary-color);">Forgot Password?</a>
             </div>
-            
+
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Sign In</button>
         </form>
-        
+
         <div class="divider">or continue with</div>
-        
+
         <div class="social-login">
             <button class="social-btn"><i class="fa-brands fa-google" style="color: #DB4437;"></i> Google</button>
-            <button class="social-btn"><i class="fa-brands fa-apple" style="color: var(--text-main);"></i> Apple</button>
+            <button class="social-btn"><i class="fa-brands fa-apple" style="color: var(--text-main);"></i>
+                Apple</button>
         </div>
-        
+
         <p class="text-center" style="margin-top: 30px;">
             Don't have an account? <a href="register.html" style="font-weight: 500;">Sign up</a>
         </p>
-        
+
 
     </div>
 
     <script>
-        if (localStorage.getItem('theme') === 'dark' || 
+        if (localStorage.getItem('theme') === 'dark' ||
             (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.body.classList.add('dark-mode');
         }
@@ -213,9 +262,5 @@
     </script>
     <script src="assets/js/main.js"></script>
 </body>
+
 </html>
-
-
-
-
-

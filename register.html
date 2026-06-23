@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | MycoCraft</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
-    
+
     <style>
         body {
             background: linear-gradient(135deg, var(--bg-main) 0%, var(--secondary-color) 100%);
@@ -23,26 +25,35 @@
             justify-content: center;
             padding: 40px 20px;
         }
+
         body.dark-mode {
             background: linear-gradient(135deg, var(--bg-main) 0%, #050505 100%);
         }
-        
+
         .register-container {
             background: var(--bg-card);
             border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             padding: 40px;
             width: 100%;
             max-width: 550px;
         }
-        
+
         .register-header {
             margin-bottom: 30px;
             text-align: center;
         }
-        .register-header h1 { font-size: 2rem; margin-bottom: 10px; }
-        
-        .form-group { margin-bottom: 20px; position: relative; }
+
+        .register-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
         .form-control {
             width: 100%;
             padding: 12px 15px;
@@ -53,11 +64,12 @@
             font-family: var(--font-body);
             transition: all var(--transition-fast);
         }
+
         .form-control:focus {
             outline: none;
             border-color: var(--primary-color);
         }
-        
+
         /* Password Strength Meter */
         .strength-meter {
             height: 5px;
@@ -66,18 +78,26 @@
             margin-top: 8px;
             overflow: hidden;
         }
+
         .strength-meter div {
             height: 100%;
             width: 0;
             transition: width 0.3s, background 0.3s;
         }
-        .strength-text { font-size: 0.8rem; margin-top: 5px; color: var(--text-muted); text-align: right; }
-        
+
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
         .social-login {
             display: flex;
             gap: 15px;
             margin-top: 20px;
         }
+
         .social-btn {
             flex: 1;
             display: flex;
@@ -90,10 +110,24 @@
             background: var(--bg-card);
             color: var(--text-main);
             cursor: pointer;
-            transition: background var(--transition-fast);
+            transition: all var(--transition-fast);
         }
-        .social-btn:hover { background: var(--bg-main); }
-        
+
+        .social-btn i {
+            transition: transform var(--transition-fast);
+        }
+
+        .social-btn:hover {
+            background: var(--bg-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: var(--primary-color);
+        }
+
+        .social-btn:hover i {
+            transform: scale(1.2);
+        }
+
         .divider {
             display: flex;
             align-items: center;
@@ -101,13 +135,21 @@
             color: var(--text-muted);
             margin: 20px 0;
         }
-        .divider::before, .divider::after {
+
+        .divider::before,
+        .divider::after {
             content: '';
             flex: 1;
             border-bottom: 1px solid var(--border-color);
         }
-        .divider:not(:empty)::before { margin-right: .25em; }
-        .divider:not(:empty)::after { margin-left: .25em; }
+
+        .divider:not(:empty)::before {
+            margin-right: .25em;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: .25em;
+        }
 
         .top-controls {
             position: absolute;
@@ -122,6 +164,7 @@
             body {
                 flex-direction: column;
             }
+
             .top-controls {
                 position: static;
                 justify-content: flex-end;
@@ -129,17 +172,25 @@
                 width: 100%;
                 max-width: 550px;
             }
-            .register-container { padding: 30px; }
+
+            .register-container {
+                padding: 30px;
+            }
         }
     </style>
 
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
+
 <body>
 
     <div class="top-controls">
-        <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-moon"></i></button>
-        <button id="rtl-toggle" aria-label="Toggle RTL" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i class="fa-solid fa-right-left"></i></button>
+        <button id="dark-mode-toggle" aria-label="Toggle Dark Mode"
+            style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i
+                class="fa-solid fa-moon"></i></button>
+        <button id="rtl-toggle" aria-label="Toggle RTL"
+            style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer;"><i
+                class="fa-solid fa-right-left"></i></button>
     </div>
 
     <div class="register-container reveal active">
@@ -149,71 +200,81 @@
             </a>
         </div>
         <div class="register-header">
-                <h1>Create Account</h1>
-                <p style="color: var(--text-muted);">Fill in the details below to get started.</p>
+            <h1>Create Account</h1>
+            <p style="color: var(--text-muted);">Fill in the details below to get started.</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fname" style="display: block; margin-bottom: 5px; font-weight: 500;">First Name</label>
+                <input type="text" id="fname" class="form-control" placeholder="" required>
             </div>
-            
-            <form id="registerForm">
-                <div class="form-group">
-                    <label for="fname" style="display: block; margin-bottom: 5px; font-weight: 500;">First Name</label>
-                    <input type="text" id="fname" class="form-control" placeholder="John" required>
-                </div>
-                <div class="form-group">
-                    <label for="lname" style="display: block; margin-bottom: 5px; font-weight: 500;">Last Name</label>
-                    <input type="text" id="lname" class="form-control" placeholder="Doe" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
-                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
-                    <div style="position: relative;">
-                        <input type="password" id="password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required style="padding-right: 40px;">
-                        <i class="fa-solid fa-eye-slash" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);" onclick="togglePassword(this, 'password')"></i>
-                    </div>
-                    <div class="strength-meter">
-                        <div id="strengthBar"></div>
-                    </div>
-                    <div class="strength-text" id="strengthText">Too short</div>
-                </div>
-                
-                <div class="form-group">
-                    <label for="confirm_password" style="display: block; margin-bottom: 5px; font-weight: 500;">Confirm Password</label>
-                    <div style="position: relative;">
-                        <input type="password" id="confirm_password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required style="padding-right: 40px;">
-                        <i class="fa-solid fa-eye-slash" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);" onclick="togglePassword(this, 'confirm_password')"></i>
-                    </div>
-                </div>
-                
-                <div class="form-group" style="font-size: 0.9rem;">
-                    <label style="display: flex; gap: 10px; cursor: pointer; align-items: flex-start;">
-                        <input type="checkbox" required style="margin-top: 4px;">
-                        <span>I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a>.</span>
-                    </label>
-                </div>
-                
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; margin-top: 10px;">Sign Up</button>
-            </form>
-            
-            <div class="divider">or continue with</div>
-            
-            <div class="social-login">
-                <button class="social-btn"><i class="fa-brands fa-google" style="color: #DB4437;"></i> Google</button>
-                <button class="social-btn"><i class="fa-brands fa-apple" style="color: var(--text-main);"></i> Apple</button>
+            <div class="form-group">
+                <label for="lname" style="display: block; margin-bottom: 5px; font-weight: 500;">Last Name</label>
+                <input type="text" id="lname" class="form-control" placeholder="" required>
             </div>
-            
-            <p class="text-center" style="margin-top: 20px;">
-                Already have an account? <a href="login.html" style="font-weight: 500;">Log in</a>
-            </p>
+
+            <div class="form-group">
+                <label for="email" style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="password" class="form-control" placeholder="" required
+                        style="padding-right: 40px;">
+                    <i class="fa-solid fa-eye-slash"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"
+                        onclick="togglePassword(this, 'password')"></i>
+                </div>
+                <div class="strength-meter">
+                    <div id="strengthBar"></div>
+                </div>
+                <div class="strength-text" id="strengthText">Too short</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password" style="display: block; margin-bottom: 5px; font-weight: 500;">Confirm
+                    Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="confirm_password" class="form-control" placeholder="" required
+                        style="padding-right: 40px;">
+                    <i class="fa-solid fa-eye-slash"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"
+                        onclick="togglePassword(this, 'confirm_password')"></i>
+                </div>
+            </div>
+
+            <div class="form-group" style="font-size: 0.9rem;">
+                <label style="display: flex; gap: 10px; cursor: pointer; align-items: flex-start;">
+                    <input type="checkbox" required style="margin-top: 4px;">
+                    <span>I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a
+                            href="#" style="color: var(--primary-color);">Privacy Policy</a>.</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; margin-top: 10px;">Sign
+                Up</button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-login">
+            <button class="social-btn"><i class="fa-brands fa-google" style="color: #DB4437;"></i> Google</button>
+            <button class="social-btn"><i class="fa-brands fa-apple" style="color: var(--text-main);"></i>
+                Apple</button>
+        </div>
+
+        <p class="text-center" style="margin-top: 20px;">
+            Already have an account? <a href="login.html" style="font-weight: 500;">Log in</a>
+        </p>
 
     </div>
 
     <script>
         // Apply theme if saved
-        if (localStorage.getItem('theme') === 'dark' || 
+        if (localStorage.getItem('theme') === 'dark' ||
             (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.body.classList.add('dark-mode');
         }
@@ -227,17 +288,17 @@
         const strengthText = document.getElementById('strengthText');
 
         if (password) {
-            password.addEventListener('input', function() {
+            password.addEventListener('input', function () {
                 const val = password.value;
                 let strength = 0;
-                
+
                 if (val.length > 5) strength += 1;
                 if (val.length > 8) strength += 1;
                 if (/[A-Z]/.test(val)) strength += 1;
                 if (/[0-9]/.test(val)) strength += 1;
                 if (/[^A-Za-z0-9]/.test(val)) strength += 1;
 
-                switch(strength) {
+                switch (strength) {
                     case 0:
                     case 1:
                         strengthBar.style.width = '20%';
@@ -260,7 +321,7 @@
                         strengthText.style.color = '#2ecc71';
                         break;
                 }
-                if(val.length === 0) {
+                if (val.length === 0) {
                     strengthBar.style.width = '0';
                     strengthText.textContent = '';
                 }
@@ -270,10 +331,10 @@
         // Simple validation
         const registerForm = document.getElementById('registerForm');
         if (registerForm) {
-            registerForm.addEventListener('submit', function(e) {
+            registerForm.addEventListener('submit', function (e) {
                 const p1 = document.getElementById('password').value;
                 const p2 = document.getElementById('confirm_password').value;
-                if(p1 !== p2) {
+                if (p1 !== p2) {
                     e.preventDefault();
                     alert('Passwords do not match!');
                 }
@@ -295,11 +356,5 @@
     </script>
     <script src="assets/js/main.js"></script>
 </body>
+
 </html>
-
-
-
-
-
-
-

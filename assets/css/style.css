@@ -443,8 +443,16 @@ ul {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) and (min-width: 769px) {
-  .grid-4 {
+  .grid-4,
+  .footer-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .footer {
+    text-align: center;
+  }
+  .footer-col .logo,
+  .social-icons {
+    justify-content: center;
   }
 }
 
