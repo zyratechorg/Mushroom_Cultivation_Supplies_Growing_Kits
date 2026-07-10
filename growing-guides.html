@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -63,27 +63,108 @@
             grid-template-columns: 2fr 1fr;
         }
 
-        .troubleshoot-glass {
-            padding: 60px;
-            max-width: 900px;
+        /* Modern Troubleshooting Section */
+        .troubleshoot-modern {
+            padding: 80px 0;
+            background: var(--bg-main);
+        }
+        
+        .ts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: start;
         }
 
+        .ts-left {
+            position: sticky;
+            top: 100px;
+        }
+
+        .ts-left h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .ts-left p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .ts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ts-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .ts-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .ts-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ts-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .ts-card p {
+            margin: 0;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 991px) {
+            .ts-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .ts-left {
+                position: relative;
+                top: 0;
+                text-align: center;
+            }
+            .ts-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .ts-card:hover {
+                transform: translateY(-5px);
+            }
+        }
+        
         @media (max-width: 768px) {
             .video-grid {
                 grid-template-columns: 1fr !important;
-            }
-            .troubleshoot-glass {
-                padding: 30px 15px !important;
-            }
-            .troubleshoot-cards {
-                text-align: center !important;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-            .troubleshoot-cards > div {
-                width: 100%;
-                max-width: 300px;
             }
         }
     </style>
@@ -134,8 +215,8 @@
     <!-- Beginner Guides (4 Cards) -->
     <section class="section">
         <div class="container">
-            <h2 class="text-center mb-4 reveal">Beginner Guides</h2>
-            <div class="grid grid-4">
+            <h2 class="text-center reveal">Beginner Guides</h2>
+            <p class="section-subtitle">Start your mycological journey with these easy-to-follow guides for first-time growers.</p><div class="grid grid-4">
                 <div class="card reveal">
                     <img src="assets/images/Kit Setup Basics.png" alt="Kit Setup Basics" class="card-img-top">
                     <div class="card-body">
@@ -175,8 +256,8 @@
     <!-- Advanced Techniques (4 Cards) -->
     <section class="section" style="background: rgba(0,0,0,0.02);">
         <div class="container">
-            <h2 class="text-center mb-4 reveal">Advanced Techniques</h2>
-            <div class="grid grid-4">
+            <h2 class="text-center reveal">Advanced Techniques</h2>
+            <p class="section-subtitle">Take your yields to the next level with professional methods and sterile lab practices.</p><div class="grid grid-4">
                 <div class="card reveal">
                     <img src="assets/images/Agar Work & Cloning.png" alt="Agar Work & Cloning" class="card-img-top">
                     <div class="card-body">
@@ -214,41 +295,73 @@
     </section>
 
     <!-- Troubleshooting Center -->
-    <section class="section text-center reveal">
-        <div class="container glass troubleshoot-glass">
-            <h2>Troubleshooting Center</h2>
-            <p class="mb-4">Is your kit not growing? Seeing strange colors? Don't panic! Use our interactive tool to identify common issues.</p>
-            <div class="grid grid-4 text-left troubleshoot-cards">
-                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
-                    <i class="fa-solid fa-droplet fa-2x mb-1" style="color: #3498db;"></i>
-                    <h4>Too Dry</h4>
-                    <p style="font-size: 0.9rem;">Mushrooms cracking or aborting? Increase misting frequency.</p>
+    <section class="troubleshoot-modern reveal">
+        <div class="container">
+            <div class="ts-grid">
+                <!-- Left Content -->
+                <div class="ts-left">
+                    <h2>Troubleshooting Center</h2>
+                    <p>
+                        Is your kit not growing? Seeing strange colors? Don't panic! Identify your issue from our common list to get your grow back on track.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(47, 82, 51, 0.2);">Contact Support</a>
                 </div>
-                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
-                    <i class="fa-solid fa-bacteria fa-2x mb-1" style="color: #e74c3c;"></i>
-                    <h4>Green Mold</h4>
-                    <p style="font-size: 0.9rem;">Trichoderma contamination. Isolate or discard the block outside.</p>
-                </div>
-                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
-                    <i class="fa-solid fa-wind fa-2x mb-1" style="color: #9b59b6;"></i>
-                    <h4>Long Stems</h4>
-                    <p style="font-size: 0.9rem;">Signs of high CO2. Increase fresh air exchange.</p>
-                </div>
-                <div style="background: var(--bg-card); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
-                    <i class="fa-solid fa-temperature-arrow-up fa-2x mb-1" style="color: #e67e22;"></i>
-                    <h4>No Pinning</h4>
-                    <p style="font-size: 0.9rem;">Temperature might be too high or low for the species.</p>
+                
+                <!-- Right Content (Cards) -->
+                <div class="ts-list">
+                    <!-- Card 1 -->
+                    <div class="ts-card">
+                        <div class="ts-icon-wrapper" style="background: rgba(52, 152, 219, 0.1);">
+                            <img src="assets/images/troubleshoot-dry.svg" alt="Too Dry Icon" style="width: 40px; height: 40px;">
+                        </div>
+                        <div>
+                            <h4>Too Dry</h4>
+                            <p>Mushrooms cracking or aborting? It's time to increase your misting frequency to restore humidity.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="ts-card">
+                        <div class="ts-icon-wrapper" style="background: rgba(231, 76, 60, 0.1);">
+                            <img src="assets/images/troubleshoot-mold.svg" alt="Green Mold Icon" style="width: 40px; height: 40px;">
+                        </div>
+                        <div>
+                            <h4>Green Mold</h4>
+                            <p>Trichoderma contamination detected. Immediately isolate or discard the block outside to protect others.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="ts-card">
+                        <div class="ts-icon-wrapper" style="background: rgba(155, 89, 182, 0.1);">
+                            <img src="assets/images/troubleshoot-wind.svg" alt="Long Stems Icon" style="width: 40px; height: 40px;">
+                        </div>
+                        <div>
+                            <h4>Long Stems</h4>
+                            <p>These are signs of high CO2 levels. Increase fresh air exchange around your growing area.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="ts-card">
+                        <div class="ts-icon-wrapper" style="background: rgba(230, 126, 34, 0.1);">
+                            <img src="assets/images/troubleshoot-temp.svg" alt="No Pinning Icon" style="width: 40px; height: 40px;">
+                        </div>
+                        <div>
+                            <h4>No Pinning</h4>
+                            <p>Temperature might be too high or low for the species. Check optimal fruiting conditions.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <a href="contact.html" class="btn btn-primary mt-4" style="margin-top: 30px;">Contact Support</a>
         </div>
     </section>
 
     <!-- Video Tutorials -->
     <section class="section" style="background: rgba(0,0,0,0.02);">
         <div class="container">
-            <h2 class="text-center mb-4 reveal">Video Masterclasses</h2>
-            <div class="grid video-grid" style="gap: 30px;">
+            <h2 class="text-center reveal">Video Masterclasses</h2>
+            <p class="section-subtitle">Watch our expert mycologists demonstrate techniques step-by-step.</p><div class="grid video-grid" style="gap: 30px;">
                 <div class="reveal">
                     <div class="video-container">
                         <img src="assets/images/Complete Guide to Growing Oyster Mushrooms.png" alt="Complete Guide to Growing Oyster Mushrooms">
@@ -355,6 +468,8 @@
     <script src="assets/js/main.js"></script>
 </body>
 </html>
+
+
 
 
 

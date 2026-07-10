@@ -47,8 +47,8 @@ body.dark-mode .btn-secondary:hover { filter: brightness(1.2); }
 
 body.dark-mode .nav-link.active, 
 body.dark-mode .nav-link:hover {
-  color: var(--accent-color);
+  color: var(--primary-color);
 }
 body.dark-mode .nav-link::after {
-  background-color: var(--accent-color);
+  background-color: var(--primary-color);
 }
